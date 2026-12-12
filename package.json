@@ -1,0 +1,41 @@
+{
+  "name": "mindtag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MindTag – 1v1 multiplayer word conversation game",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "bootstrap:local": "node scripts/bootstrap.mjs --local",
+    "bootstrap:remote": "node scripts/bootstrap.mjs --remote",
+    "db:generate": "pnpm --filter @mindtag/database generate",
+    "db:push": "pnpm --filter @mindtag/database push",
+    "db:seed": "pnpm --filter @mindtag/database seed",
+    "db:studio": "pnpm --filter @mindtag/database studio",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down -v",
+    "db:wait": "node scripts/db-wait.mjs",
+    "db:setup": "node scripts/db-setup.mjs",
+    "db:setup:local": "node scripts/db-setup.mjs --local",
+    "db:setup:local:docker": "node scripts/db-setup.mjs --local --docker",
+    "db:setup:remote": "node scripts/db-setup.mjs --remote",
+    "clean": "node scripts/clean.mjs",
+    "fresh": "pnpm clean && pnpm bootstrap",
+    "fresh:local": "pnpm clean && pnpm bootstrap:local",
+    "fresh:remote": "pnpm clean && pnpm bootstrap:remote",
+    "format": "pnpm exec prettier --write \"**/*.{ts,tsx,md,json}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

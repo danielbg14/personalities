@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameStatus {
+  WAITING
+  READY
+  IN_PROGRESS
+  PLAYER_TURN
+  FINISHED
+  DRAW
+  CANCELLED
+}
+
+enum MessageType {
+  QUESTION
+  ANSWER
+  SYSTEM
+  GUESS
+}
+
+enum TurnEndReason {
+  END_TURN
+  TIMER_EXPIRED
+  CORRECT_GUESS
+  GAME_ENDED
+}
+
+enum WordSource {
+  RANDOM
+  CATEGORY
+  CUSTOM
+}
+
+enum PlayMode {
+  ALTERNATING
+  FIXED_ASKER
+}
+
+enum RoomStatus {
+  OPEN
+  FULL
+  IN_GAME
+  CLOSED
+}
+
+model User {
+  id           String          @id @default(uuid())
+  email        String?         @unique
+  username     String          @unique
+  passwordHash String?
+  avatarUrl    String?
+  isGuest      Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  players      GamePlayer[]
+  statistics   UserStatistics?
+}
+
+model UserStatistics {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  wins            Int      @default(0)
+  losses          Int      @default(0)
+  draws           Int      @default(0)
+  gamesPlayed     Int      @default(0)
+  totalTurnsToWin Int      @default(0)
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id    String @id @default(uuid())
+  slug  String @unique
+  name  String
+  words Word[]
+}
+
+model Word {
+  id         String    @id @default(uuid())
+  text       String
+  locale     String    @default("bg")
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  @@unique([text, locale])
+  @@index([categoryId])
+}
+
+model GameRoom {
+  id         String     @id @default(uuid())
+  code       String     @unique
+  status     RoomStatus @default(OPEN)
+  hostId     String?
+  wordMode   WordSource @default(RANDOM)
+  playMode   PlayMode   @default(ALTERNATING)
+  categoryId String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  games Game[]
+}
+
+model Game {
+  id              String     @id @default(uuid())
+  roomId          String
+  status          GameStatus @default(WAITING)
+  currentPlayerId String?
+  currentTurn     Int        @default(1)
+  maxTurns        Int        @default(20)
+  turnStartedAt   DateTime?
+  turnEndsAt      DateTime?
+  winnerId        String?
+  wordMode        WordSource @default(RANDOM)
+  playMode        PlayMode   @default(ALTERNATING)
+  categoryId      String?
+  startedAt       DateTime?
+  endedAt         DateTime?
+  createdAt       DateTime   @default(now())
+
+  room     GameRoom      @relation(fields: [roomId], references: [id])
+  turns    GameTurn[]
+  words    GameWord[]
+  players  GamePlayer[]
+  messages GameMessage[]
+
+  @@index([roomId, createdAt])
+}
+
+model GamePlayer {
+  id                    String  @id @default(uuid())
+  gameId                String
+  userId                String?
+  seat                  Int
+  nickname              String
+  isReady               Boolean @default(false)
+  isHost                Boolean @default(false)
+  customWordForOpponent String?
+
+  game Game  @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id])
+
+  @@unique([gameId, seat])
+  @@unique([gameId, userId])
+  @@index([userId])
+}
+
+model GameTurn {
+  id         String         @id @default(uuid())
+  gameId     String
+  playerId   String
+  turnNumber Int
+  startedAt  DateTime
+  endedAt    DateTime?
+  endReason  TurnEndReason?
+
+  game     Game          @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  messages GameMessage[]
+
+  @@unique([gameId, turnNumber])
+}
+
+model GameMessage {
+  id            String      @id @default(uuid())
+  gameId        String
+  turnId        String
+  playerId      String
+  type          MessageType
+  content       String
+  clientEventId String?
+  createdAt     DateTime    @default(now())
+
+  game Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  turn GameTurn @relation(fields: [turnId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, clientEventId])
+  @@index([gameId, createdAt])
+}
+
+model GameWord {
+  id            String     @id @default(uuid())
+  gameId        String
+  playerId      String
+  wordId        String?
+  encryptedWord String
+  source        WordSource
+  /** Turn number when this player correctly guessed their word (FIXED_ASKER). */
+  solvedAtTurn  Int?
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, playerId])
+}
