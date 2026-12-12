@@ -1,17 +1,25 @@
 'use client';
 
+import { PortraitImage } from './PortraitImage';
+
 export function PortraitCard({
   name,
   imageUrl,
   label,
   hidden = false,
   nameLength,
+  focusX,
+  focusY,
+  zoom,
 }: {
   name?: string | null;
   imageUrl?: string | null;
   label: string;
   hidden?: boolean;
   nameLength?: number | null;
+  focusX?: number | null;
+  focusY?: number | null;
+  zoom?: number | null;
 }) {
   const slots =
     typeof nameLength === 'number' && nameLength > 0
@@ -20,12 +28,18 @@ export function PortraitCard({
 
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-bg-3 sm:h-20 sm:w-20">
+      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-line bg-bg-2 sm:h-24 sm:w-24">
         {!hidden && imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt={name ?? label} className="h-full w-full object-cover" />
+          <PortraitImage
+            src={imageUrl}
+            alt={name ?? label}
+            className="portrait-face--square"
+            focusX={focusX}
+            focusY={focusY}
+            zoom={zoom}
+          />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-copper/30 to-bg-3 text-xs font-semibold uppercase tracking-wider text-muted">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-teal/15 to-bg-2 text-xs font-semibold uppercase tracking-wider text-muted">
             {hidden ? '?' : '·'}
           </div>
         )}
@@ -35,7 +49,7 @@ export function PortraitCard({
         {hidden ? (
           <p className="font-mono text-lg tracking-[0.2em] text-ink-soft">{slots.join(' ')}</p>
         ) : (
-          <p className="truncate font-display text-2xl font-extrabold leading-tight text-copper sm:text-3xl">
+          <p className="truncate font-display text-2xl font-semibold leading-tight text-copper sm:text-3xl">
             {name ?? '• • • • •'}
           </p>
         )}

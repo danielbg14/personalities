@@ -18,7 +18,7 @@ interface Props {
 export function PersonaModePicker({ mode, onModeChange, categoryId, onCategoryChange, categories, disabled }: Props) {
   return (
     <div className="flex flex-col gap-3">
-      <div role="radiogroup" aria-label="Режим на личностите" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-black/20 p-1">
+      <div role="radiogroup" aria-label="Режим на личностите" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-bg-3/90 p-1">
         {MODES.map((m) => {
           const active = m === mode;
           return (
@@ -30,7 +30,7 @@ export function PersonaModePicker({ mode, onModeChange, categoryId, onCategoryCh
               disabled={disabled}
               onClick={() => onModeChange(m)}
               className={`rounded-lg px-1.5 py-2 text-xs font-semibold transition-all disabled:cursor-not-allowed sm:px-2 sm:text-sm ${
-                active ? 'bg-teal text-[#04201c] shadow-md' : 'text-muted hover:text-ink disabled:hover:text-muted'
+                active ? 'bg-teal text-[var(--on-accent)] shadow-md' : 'text-muted hover:text-ink disabled:hover:text-muted'
               }`}
             >
               {WORD_MODE_LABELS[m]}

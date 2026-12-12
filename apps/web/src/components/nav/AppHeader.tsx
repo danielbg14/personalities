@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-import { postJson } from '@/lib/client-api';
+import { clearClientAuthState, postJson } from '@/lib/client-api';
 import { initials } from '@/lib/format';
 import { ActiveNavLinks, StaticNavLinks } from './NavLinks';
 
@@ -23,6 +23,7 @@ export function AppHeader() {
     try {
       await postJson('/api/auth/logout');
     } finally {
+      clearClientAuthState();
       setUser(null);
       router.push('/');
       router.refresh();
@@ -50,7 +51,7 @@ export function AppHeader() {
                 href="/profile"
                 className="flex items-center gap-2 rounded-xl py-1 pl-1 pr-3 transition-colors hover:bg-surface"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-teal to-teal-deep text-xs font-bold text-[#04201c]">
+                <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-teal to-teal-deep text-xs font-bold text-[var(--on-accent)]">
                   {initials(user.username)}
                 </span>
                 <span className="hidden max-w-[9rem] truncate text-sm font-medium sm:block">{user.username}</span>

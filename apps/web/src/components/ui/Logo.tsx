@@ -1,16 +1,16 @@
 import Link from 'next/link';
 
-function TagGlyph({ size }: { size: number }) {
+function FaceMark({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden>
+      <rect x="3" y="3" width="26" height="26" rx="3" stroke="var(--teal)" strokeWidth="1.75" />
+      <circle cx="16" cy="13.5" r="4.2" stroke="var(--ink)" strokeWidth="1.5" />
       <path
-        d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8.6a2.5 2.5 0 0 1 1.77.73l10.4 10.4a2.5 2.5 0 0 1 0 3.54l-8.6 8.6a2.5 2.5 0 0 1-3.54 0L4.73 16.87A2.5 2.5 0 0 1 4 15.1V6.5Z"
-        stroke="var(--sage)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        fill="rgb(125 155 118 / 0.18)"
+        d="M8.5 24.5c1.6-3.2 4.2-4.8 7.5-4.8s5.9 1.6 7.5 4.8"
+        stroke="var(--amber)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
       />
-      <circle cx="11" cy="11" r="2.2" fill="var(--copper)" />
     </svg>
   );
 }
@@ -19,16 +19,16 @@ export function Logo({ size = 'md', href = '/' }: { size?: 'sm' | 'md'; href?: s
   const text = size === 'sm' ? 'text-xl' : 'text-2xl';
   const glyph = size === 'sm' ? 22 : 28;
   const inner = (
-    <span className="inline-flex items-center gap-2">
-      <TagGlyph size={glyph} />
-      <span className={`font-display font-extrabold tracking-tight ${text}`}>
-        Persona<span className="text-sage">lities</span>
+    <span className="inline-flex items-center gap-2.5">
+      <FaceMark size={glyph} />
+      <span className={`font-display font-semibold tracking-tight ${text}`}>
+        Personalities
       </span>
     </span>
   );
   if (!href) return inner;
   return (
-    <Link href={href} aria-label="Personalities – начало" className="rounded-lg">
+    <Link href={href} aria-label="Personalities – начало" className="rounded-sm">
       {inner}
     </Link>
   );

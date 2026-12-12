@@ -89,8 +89,14 @@ export interface GameViewDto {
   opponent: GamePlayerRefDto | null;
   opponentPersonaName: string | null;
   opponentPersonaImageUrl: string | null;
+  opponentPersonaFocusX: number | null;
+  opponentPersonaFocusY: number | null;
+  opponentPersonaZoom: number | null;
   ownPersonaName: string | null;
   ownPersonaImageUrl: string | null;
+  ownPersonaFocusX: number | null;
+  ownPersonaFocusY: number | null;
+  ownPersonaZoom: number | null;
   /** Letter count of the viewer's secret persona (no letters). */
   ownPersonaNameLength: number | null;
   isMyTurn: boolean;
@@ -106,7 +112,16 @@ export interface GameHistoryDto {
   winnerId: string | null;
   endedAt: string | null;
   players: GamePlayerRefDto[];
-  personas: { playerId: string; nickname: string; name: string | null; imageUrl: string | null; solvedAtTurn: number | null }[];
+  personas: {
+    playerId: string;
+    nickname: string;
+    name: string | null;
+    imageUrl: string | null;
+    imageFocusX: number | null;
+    imageFocusY: number | null;
+    imageZoom: number | null;
+    solvedAtTurn: number | null;
+  }[];
   messages: GameMessageDto[];
 }
 

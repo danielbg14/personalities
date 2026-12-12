@@ -1,14 +1,16 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import type { PlayMode, PersonaSource } from '@personalities/shared';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClasses } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useCategories } from '@/hooks/useCategories';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { ensureUser, errorMessage, postJson } from '@/lib/client-api';
 import type { RoomDto } from '@/lib/dto';
+import { loadActiveMatch, type ActiveMatch } from '@/lib/guest-resume';
 import { normalizeRoomCode } from '@/lib/format';
 import { PlayModePicker } from './PlayModePicker';
 import { PersonaModePicker } from './PersonaModePicker';
@@ -26,6 +28,7 @@ export function PlayPanel() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState<'create' | 'join' | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [activeMatch] = useState<ActiveMatch | null>(() => loadActiveMatch());
 
   const needsNickname = !userLoading && !user;
 
@@ -87,6 +90,20 @@ export function PlayPanel() {
             maxLength={20}
             placeholder="Гост"
           />
+        </div>
+      )}
+
+      {activeMatch && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-teal/30 bg-teal/[0.06] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-ink-soft">Имаш незавършена игра. Можеш да се върнеш към нея.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/game/${activeMatch.gameId}`} className={buttonClasses('primary', 'sm')}>
+              Продължи играта
+            </Link>
+            <Link href={`/room/${activeMatch.roomCode}`} className={buttonClasses('secondary', 'sm')}>
+              Към лобито
+            </Link>
+          </div>
         </div>
       )}
 

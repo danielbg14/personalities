@@ -14,11 +14,11 @@ import {
 /**
  * DB only: schema push + seed.
  *
- * Local = any Postgres on this machine (native install OR Docker).
- * Docker starts only if nothing is listening yet (or with --docker).
+ * Local = Postgres on this machine (native install OR Docker).
  *
  *   node scripts/db-setup.mjs --local
  *   node scripts/db-setup.mjs --local --docker
+ *   node scripts/db-setup.mjs --local --native
  *   node scripts/db-setup.mjs --local "postgresql://user:pass@localhost:5432/personalities"
  *   node scripts/db-setup.mjs --remote "postgresql://..."
  */
@@ -29,10 +29,15 @@ const args = process.argv.slice(2).filter((a) => a !== '--');
 const forceRemote = args.includes('--remote') || process.env.DB_REMOTE === '1';
 const forceLocal = args.includes('--local') || process.env.DB_LOCAL === '1';
 const forceDocker = args.includes('--docker') || process.env.DB_DOCKER === '1';
+const forceNative = args.includes('--native') || process.env.DB_NATIVE === '1';
 const urlArg = args.find((a) => looksLikePostgresUrl(a));
 
 if (forceLocal && forceRemote) {
   console.error('Use --local or --remote, not both.');
+  process.exit(1);
+}
+if (forceDocker && forceNative) {
+  console.error('Use --docker or --native, not both.');
   process.exit(1);
 }
 
@@ -74,27 +79,43 @@ writeDatabaseUrlEverywhere(databaseUrl);
 
 if (local) {
   const alreadyUp = await canConnect(host, port);
-  if (alreadyUp && !forceDocker) {
-    console.log('→ Postgres already listening — skipping Docker');
-  } else if (forceDocker || !alreadyUp) {
-    if (!dockerAvailable()) {
-      if (alreadyUp) {
-        console.log('→ Postgres already listening (Docker not required)');
-      } else {
-        console.error('');
-        console.error(`✗ No Postgres on ${host}:${port} and Docker is not available.`);
-        console.error('  Options:');
-        console.error('  1) Install Postgres locally, create database personalities');
-        console.error('     then: pnpm db:setup:local');
-        console.error('  2) Install Docker Desktop and re-run (starts a container)');
-        console.error('  3) Use remote: pnpm bootstrap:remote');
-        console.error('');
-        process.exit(1);
-      }
-    } else {
-      console.log(forceDocker ? '→ docker compose up (--docker)' : '→ no Postgres — starting Docker');
-      run('pnpm db:up');
+
+  if (forceNative) {
+    if (!alreadyUp) {
+      console.error('');
+      console.error(`✗ No Postgres listening on ${host}:${port}.`);
+      console.error('  You chose an already-installed database.');
+      console.error('  Start Postgres locally (and create database personalities), then re-run.');
+      console.error('  Or use Docker: pnpm db:setup:local -- --docker');
+      console.error('');
+      process.exit(1);
     }
+    console.log('→ using already-installed Postgres (--native)');
+  } else if (forceDocker) {
+    if (!dockerAvailable()) {
+      console.error('');
+      console.error('✗ Docker is not available.');
+      console.error('  Install Docker Desktop, or use: pnpm db:setup:local -- --native');
+      console.error('');
+      process.exit(1);
+    }
+    console.log('→ docker compose up (--docker)');
+    run('pnpm db:up');
+  } else if (alreadyUp) {
+    console.log('→ Postgres already listening — skipping Docker');
+  } else if (dockerAvailable()) {
+    console.log('→ no Postgres — starting Docker');
+    run('pnpm db:up');
+  } else {
+    console.error('');
+    console.error(`✗ No Postgres on ${host}:${port} and Docker is not available.`);
+    console.error('  Options:');
+    console.error('  1) Install Postgres locally, create database personalities');
+    console.error('     then: pnpm db:setup:local -- --native');
+    console.error('  2) Install Docker Desktop and re-run with --docker');
+    console.error('  3) Use remote: pnpm bootstrap:remote');
+    console.error('');
+    process.exit(1);
   }
 } else {
   console.log('→ skipping Docker (remote)');

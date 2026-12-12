@@ -44,15 +44,18 @@ Conversation lives in a fixed chat (scrolls).
 pnpm bootstrap:local
 ```
 
-How it works:
+Asks how to run local Postgres:
 
-1. If Postgres is already on `localhost:5433` → uses it (no Docker).
-2. If not → starts a Docker container (when Docker is installed).
-3. Custom local URL:
-   ```bash
-   pnpm bootstrap:local "postgresql://user:pass@localhost:5433/personalities"
-   ```
-4. Force Docker: `pnpm db:setup:local:docker`
+1. **Docker** — starts via `docker compose`
+2. **Already installed** — uses Postgres already listening on this machine
+
+Non-interactive shortcuts:
+
+```bash
+pnpm bootstrap:local -- --docker
+pnpm bootstrap:local -- --native
+pnpm bootstrap:local "postgresql://user:pass@localhost:5432/personalities"
+```
 
 ### Remote database (Neon / Supabase / …)
 
@@ -72,7 +75,7 @@ pnpm bootstrap:remote "postgresql://USER:PASS@HOST/db?sslmode=require"
 pnpm bootstrap
 ```
 
-Asks `1) Local` or `2) Remote`, then: install → env (auto-generates `PERSONA_ENCRYPTION_KEY` + `SESSION_SECRET`) → DB → seed → build.
+Asks `1) Local` or `2) Remote`. If Local, asks Docker vs already installed. Then: install → env (auto-generates `PERSONA_ENCRYPTION_KEY` + `SESSION_SECRET`) → DB → seed → build.
 
 > **Do not** use `pnpm setup` — that is a built-in pnpm command.
 
@@ -86,10 +89,10 @@ pnpm dev
 
 Turbo builds workspace packages (`shared`, `game-logic`, `database`) first, then starts web + game-server.
 
-- Web: http://localhost:3002  
-- Game server: http://localhost:4002/health  
+- Web: http://localhost:3000  
+- Game server: http://localhost:4001/health  
 
-For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3002` and `:4002`, set `NEXT_PUBLIC_GAME_SERVER_URL` / `CLIENT_ORIGIN` to the public URLs, and keep `allowedDevOrigins` for `*.trycloudflare.com`.
+For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3000` and `:4001`, set `NEXT_PUBLIC_GAME_SERVER_URL` / `CLIENT_ORIGIN` to the public URLs, and keep `allowedDevOrigins` for `*.trycloudflare.com`.
 
 ## Two-browser checklist
 
@@ -103,18 +106,27 @@ For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3002` and 
 8. Correct guess → results + unlocked history.
 9. Profile shows W/L/D after finished games.
 
+## Admin panel
+
+Catalog editor for personalities (create / edit / delete, image URL, crop focus):
+
+1. Set `ADMIN_USERNAME` / `ADMIN_PASSWORD` in `.env` (see `.env.example`).
+2. Open [http://localhost:3000/admin/login](http://localhost:3000/admin/login).
+3. Manage entries at `/admin/personalities`.
+
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
-| `pnpm bootstrap` | Ask local/remote → full setup |
-| `pnpm bootstrap:local` | Full setup with local Postgres (Docker only if needed) |
+| `pnpm bootstrap` | Ask local/remote (then Docker/native) → full setup |
+| `pnpm bootstrap:local` | Full setup with local Postgres (asks Docker vs installed) |
 | `pnpm bootstrap:remote` | Full setup with hosted Postgres |
 | `pnpm fresh:local` / `fresh:remote` | Clean + bootstrap |
 | `pnpm clean` | Remove node_modules, builds, env, Docker volume |
 | `pnpm dev` | Web + game-server |
 | `pnpm db:setup:local` | DB only (existing Postgres or Docker) |
 | `pnpm db:setup:local:docker` | DB only, force Docker |
+| `pnpm db:setup:local:native` | DB only, already-installed Postgres |
 | `pnpm db:setup:remote` | DB only (remote URL) |
 
 ## Critical tests covered

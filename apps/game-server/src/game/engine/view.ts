@@ -48,8 +48,14 @@ export function buildPlayerView(game: GameBundle, viewerPlayerId: string): Playe
 
   let opponentPersonaName: string | null = null;
   let opponentPersonaImageUrl: string | null = null;
+  let opponentPersonaFocusX: number | null = null;
+  let opponentPersonaFocusY: number | null = null;
+  let opponentPersonaZoom: number | null = null;
   let ownPersonaName: string | null = null;
   let ownPersonaImageUrl: string | null = null;
+  let ownPersonaFocusX: number | null = null;
+  let ownPersonaFocusY: number | null = null;
+  let ownPersonaZoom: number | null = null;
   let ownPersonaNameLength: number | null = null;
 
   const started =
@@ -61,6 +67,9 @@ export function buildPlayerView(game: GameBundle, viewerPlayerId: string): Playe
   if (started && opponentRow) {
     opponentPersonaName = decryptWord(opponentRow.encryptedName, config.personaEncryptionKey);
     opponentPersonaImageUrl = opponentRow.imageUrl ?? null;
+    opponentPersonaFocusX = opponentRow.imageFocusX ?? null;
+    opponentPersonaFocusY = opponentRow.imageFocusY ?? null;
+    opponentPersonaZoom = opponentRow.imageZoom ?? null;
   }
   if (myPersona && started) {
     const secret = decryptWord(myPersona.encryptedName, config.personaEncryptionKey);
@@ -68,6 +77,9 @@ export function buildPlayerView(game: GameBundle, viewerPlayerId: string): Playe
     if (finished) {
       ownPersonaName = secret;
       ownPersonaImageUrl = myPersona.imageUrl ?? null;
+      ownPersonaFocusX = myPersona.imageFocusX ?? null;
+      ownPersonaFocusY = myPersona.imageFocusY ?? null;
+      ownPersonaZoom = myPersona.imageZoom ?? null;
     }
   }
 
@@ -104,8 +116,14 @@ export function buildPlayerView(game: GameBundle, viewerPlayerId: string): Playe
     mePlayerId: viewerPlayerId,
     opponentPersonaName,
     opponentPersonaImageUrl,
+    opponentPersonaFocusX,
+    opponentPersonaFocusY,
+    opponentPersonaZoom,
     ownPersonaName,
     ownPersonaImageUrl,
+    ownPersonaFocusX,
+    ownPersonaFocusY,
+    ownPersonaZoom,
     ownPersonaNameLength,
     phase: resolvePhase(game, viewerPlayerId),
     players,

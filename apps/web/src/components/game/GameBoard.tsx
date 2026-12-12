@@ -235,6 +235,9 @@ export function GameBoard({
           label={`Личността на ${opponentName ?? 'опонента'}`}
           name={view.opponentPersonaName}
           imageUrl={view.opponentPersonaImageUrl}
+          focusX={view.opponentPersonaFocusX}
+          focusY={view.opponentPersonaFocusY}
+          zoom={view.opponentPersonaZoom}
         />
         <PortraitCard
           label="Твоята личност"
@@ -244,7 +247,7 @@ export function GameBoard({
       </section>
 
       <section
-        className="flex h-[min(38dvh,22rem)] min-h-[12rem] flex-col overflow-hidden rounded-2xl border border-line bg-black/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] sm:h-[min(42vh,22rem)] sm:min-h-[14rem]"
+        className="flex h-[min(38dvh,22rem)] min-h-[12rem] flex-col overflow-hidden rounded-2xl border border-line bg-bg-3/80 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] sm:h-[min(42vh,22rem)] sm:min-h-[14rem]"
         aria-label="Чат на играта"
       >
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4">

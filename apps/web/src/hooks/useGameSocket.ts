@@ -55,7 +55,7 @@ async function fetchSocketToken(): Promise<string | null> {
 }
 
 export function useGameSocket({ gameId, url, autoConnect = true, handlers }: UseGameSocketOptions) {
-  const serverUrl = url ?? process.env.NEXT_PUBLIC_GAME_SERVER_URL ?? 'http://localhost:4002';
+  const serverUrl = url ?? process.env.NEXT_PUBLIC_GAME_SERVER_URL ?? 'http://localhost:4001';
   const [status, setStatus] = useState<SocketStatus>('idle');
   const socketRef = useRef<Socket | null>(null);
   const handlersRef = useRef<GameSocketHandlers | undefined>(handlers);

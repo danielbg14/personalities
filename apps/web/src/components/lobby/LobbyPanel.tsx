@@ -10,8 +10,9 @@ import { Input } from '@/components/ui/Input';
 import { useCategories } from '@/hooks/useCategories';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { useGameSocket } from '@/hooks/useGameSocket';
-import { ApiRequestError, apiFetch, ensureUser, errorMessage, postJson } from '@/lib/client-api';
+import { ApiRequestError, apiFetch, ensureUser, errorMessage, postJson, tryResumeUser } from '@/lib/client-api';
 import type { RoomDto, RoomPlayerDto } from '@/lib/dto';
+import { clearActiveMatch, saveActiveMatch } from '@/lib/guest-resume';
 import { PLAY_MODE_LABELS, WORD_MODE_LABELS, formatRoomCode, initials } from '@/lib/format';
 import { PlayModePicker } from './PlayModePicker';
 import { PersonaModePicker } from './PersonaModePicker';
@@ -46,7 +47,7 @@ function Seat({ player, isMe }: { player: RoomPlayerDto | null; isMe: boolean })
       }`}
     >
       <span
-        className={`grid size-12 shrink-0 place-items-center rounded-full font-bold text-[#04201c] ${
+        className={`grid size-12 shrink-0 place-items-center rounded-full font-bold text-[var(--on-accent)] ${
           player.isReady ? 'turn-pulse bg-teal' : 'bg-gradient-to-br from-ink-soft to-muted'
         }`}
       >
@@ -78,7 +79,7 @@ export function LobbyPanel({ code }: { code: string }) {
 
   const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [busy, setBusy] = useState<'ready' | 'join' | 'leave' | 'settings' | 'start' | 'rematch' | null>(null);
+  const [busy, setBusy] = useState<'ready' | 'join' | 'leave' | 'settings' | 'start' | 'rematch' | 'resume' | null>(null);
   const [copied, setCopied] = useState<'code' | 'link' | null>(null);
 
   const [nickname, setNickname] = useState('');
@@ -111,6 +112,18 @@ export function LobbyPanel({ code }: { code: string }) {
       clearInterval(id);
     };
   }, [load]);
+
+  /* ---- restore guest identity after accidental tab close ---- */
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const restored = await tryResumeUser();
+      if (!cancelled && restored) await refreshUser();
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [refreshUser]);
 
   /* ---- derived ---- */
   const game = room?.game ?? null;
@@ -145,6 +158,14 @@ export function LobbyPanel({ code }: { code: string }) {
     if (started && me && gameId) router.push(`/game/${gameId}`);
   }, [started, me, gameId, router]);
 
+  useEffect(() => {
+    if (me && gameId && code) saveActiveMatch({ roomCode: code, gameId });
+  }, [me, gameId, code]);
+
+  useEffect(() => {
+    if (finished || closed) clearActiveMatch();
+  }, [finished, closed]);
+
   /* ---- actions ---- */
   async function run<T>(kind: NonNullable<typeof busy>, fn: () => Promise<T>): Promise<T | undefined> {
     setBusy(kind);
@@ -174,6 +195,23 @@ export function LobbyPanel({ code }: { code: string }) {
       const data = await postJson<{ room: RoomDto }>(`/api/rooms/${code}/join`);
       setRoom(data.room);
       await refreshUser();
+    });
+  }
+
+  async function resumeSeat() {
+    await run('resume', async () => {
+      const restored = await tryResumeUser();
+      if (!restored) throw new Error('Няма запазена гост-сесия в този браузър.');
+      await refreshUser();
+      const data = await apiFetch<{ room: RoomDto }>(`/api/rooms/${code}`);
+      setRoom(data.room);
+      const inRoom = data.room.players.some((p) => p.userId === restored.id);
+      if (!inRoom) throw new Error('Тази гост-сесия не е играч в стаята.');
+      const status = data.room.game?.status;
+      const id = data.room.game?.id;
+      if (id && (status === 'PLAYER_TURN' || status === 'IN_PROGRESS')) {
+        router.push(`/game/${id}`);
+      }
     });
   }
 
@@ -338,11 +376,32 @@ export function LobbyPanel({ code }: { code: string }) {
         </div>
       )}
 
+      {me && started && gameId && (
+        <section className="flex flex-col gap-3 border-t border-line pt-7">
+          <p className="text-ink-soft">Играта е в ход. Можеш да се върнеш към дъската.</p>
+          <div>
+            <Button size="lg" variant="primary" onClick={() => router.push(`/game/${gameId}`)}>
+              Продължи играта
+            </Button>
+          </div>
+        </section>
+      )}
+
       {/* join */}
       {!me && !closed && !finished && (
         <section className="flex flex-col gap-4 border-t border-line pt-7">
-          {isFull ? (
-            <p className="text-amber">Стаята е пълна или играта вече е започнала.</p>
+          {isFull || started ? (
+            <>
+              <p className="text-amber">Стаята е пълна или играта вече е започнала.</p>
+              <p className="text-sm text-muted">
+                Ако преди малко си бил в тази стая и си затворил таба, опитай да продължиш със същия гост.
+              </p>
+              <div>
+                <Button size="lg" variant="primary" onClick={resumeSeat} loading={busy === 'resume'} disabled={userLoading}>
+                  Продължи като същия играч
+                </Button>
+              </div>
+            </>
           ) : (
             <>
               <h2 className="font-display text-2xl font-bold">Присъедини се към играта</h2>

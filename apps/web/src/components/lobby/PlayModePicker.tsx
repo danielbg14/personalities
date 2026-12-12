@@ -17,7 +17,7 @@ export function PlayModePicker({ mode, onModeChange, disabled }: Props) {
       <div
         role="radiogroup"
         aria-label="Режим на играта"
-        className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-black/20 p-1"
+        className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-bg-3/90 p-1"
       >
         {MODES.map((m) => {
           const active = m === mode;
@@ -30,7 +30,7 @@ export function PlayModePicker({ mode, onModeChange, disabled }: Props) {
               disabled={disabled}
               onClick={() => onModeChange(m)}
               className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition-all disabled:cursor-not-allowed sm:text-sm ${
-                active ? 'bg-teal text-[#04201c] shadow-md' : 'text-muted hover:text-ink disabled:hover:text-muted'
+                active ? 'bg-teal text-[var(--on-accent)] shadow-md' : 'text-muted hover:text-ink disabled:hover:text-muted'
               }`}
             >
               {PLAY_MODE_LABELS[m]}

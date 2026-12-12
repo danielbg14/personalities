@@ -19,7 +19,7 @@ export const root = process.cwd();
 export const ENV_FILES = ['.env', 'packages/database/.env', 'apps/game-server/.env', 'apps/web/.env.local'];
 
 export const LOCAL_DATABASE_URL =
-  'postgresql://postgres:postgres@localhost:5433/personalities?schema=public';
+  'postgresql://postgres:postgres@localhost:5432/personalities?schema=public';
 
 export function run(commandLine, env = process.env) {
   const result = spawnSync(commandLine, {

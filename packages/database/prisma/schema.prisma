@@ -84,12 +84,15 @@ model Category {
 }
 
 model Personality {
-  id         String    @id @default(uuid())
-  name       String
-  imageUrl   String?
-  locale     String    @default("bg")
-  categoryId String?
-  category   Category? @relation(fields: [categoryId], references: [id])
+  id          String    @id @default(uuid())
+  name        String
+  imageUrl    String?
+  imageFocusX Float     @default(50)
+  imageFocusY Float     @default(18)
+  imageZoom   Float     @default(1)
+  locale      String    @default("bg")
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
 
   @@unique([name, locale])
   @@index([categoryId])
@@ -193,6 +196,9 @@ model GamePersona {
   personalityId String?
   encryptedName String
   imageUrl      String?
+  imageFocusX   Float?
+  imageFocusY   Float?
+  imageZoom     Float?
   source        PersonaSource
   solvedAtTurn  Int?
 

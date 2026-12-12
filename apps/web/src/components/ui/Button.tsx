@@ -4,13 +4,13 @@ export type ButtonVariant = 'primary' | 'amber' | 'secondary' | 'ghost' | 'dange
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold select-none whitespace-nowrap transition-all duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-45';
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold select-none whitespace-nowrap transition-all duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-45';
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-teal text-[#04201c] shadow-[0_8px_30px_-8px_var(--teal-glow)] hover:bg-[#5eead4] hover:shadow-[0_10px_36px_-6px_var(--teal-glow)]',
+    'bg-teal text-[var(--on-accent)] shadow-[0_10px_28px_-14px_var(--teal-glow)] hover:bg-teal-deep',
   amber:
-    'bg-amber text-[#2a1800] shadow-[0_8px_30px_-8px_var(--amber-glow)] hover:bg-[#fbbf24] hover:shadow-[0_10px_36px_-6px_var(--amber-glow)]',
+    'bg-amber text-[#fff8f4] shadow-[0_10px_28px_-14px_var(--amber-glow)] hover:bg-amber-soft',
   secondary: 'border border-line-strong bg-surface text-ink hover:border-teal/60 hover:bg-surface-2',
   ghost: 'text-muted hover:bg-surface hover:text-ink',
   danger: 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20',

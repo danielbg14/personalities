@@ -1,3 +1,4 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 
@@ -16,6 +17,28 @@ function getSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
+/** Deterministic guest resume token (survives tab close via localStorage). */
+export function createGuestResumeToken(userId: string): string {
+  return createHmac('sha256', getSecret()).update(`guest-resume:${userId}`).digest('base64url');
+}
+
+export function verifyGuestResumeToken(userId: string, token: string): boolean {
+  try {
+    const expected = Buffer.from(createGuestResumeToken(userId));
+    const got = Buffer.from(token);
+    return expected.length === got.length && timingSafeEqual(expected, got);
+  } catch {
+    return false;
+  }
+}
+
+function secureCookie(): boolean {
+  return (
+    process.env.NODE_ENV === 'production' ||
+    (process.env.NEXT_PUBLIC_APP_URL ?? '').startsWith('https://')
+  );
+}
+
 export async function createSession(userId: string): Promise<void> {
   const token = await new SignJWT({})
     .setProtectedHeader({ alg: 'HS256' })
@@ -25,15 +48,11 @@ export async function createSession(userId: string): Promise<void> {
     .sign(getSecret());
 
   const store = await cookies();
-  const secure =
-    process.env.NODE_ENV === 'production' ||
-    (process.env.NEXT_PUBLIC_APP_URL ?? '').startsWith('https://');
-
   store.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    secure,
+    secure: secureCookie(),
     maxAge: MAX_AGE_SECONDS,
   });
 }
@@ -72,7 +91,7 @@ export async function clearSession(): Promise<void> {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    secure: process.env.NODE_ENV === 'production',
+    secure: secureCookie(),
     maxAge: 0,
   });
 }

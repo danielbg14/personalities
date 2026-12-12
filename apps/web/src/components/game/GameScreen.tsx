@@ -8,8 +8,9 @@ import { Badge } from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { useGameSocket, type SocketStatus } from '@/hooks/useGameSocket';
-import { ApiRequestError, apiFetch } from '@/lib/client-api';
+import { ApiRequestError, apiFetch, tryResumeUser } from '@/lib/client-api';
 import type { GameMessageDto, GameViewDto } from '@/lib/dto';
+import { clearActiveMatch, saveActiveMatch } from '@/lib/guest-resume';
 import { formatRoomCode } from '@/lib/format';
 import { resolveTurnPhase } from '@/lib/turn-phase';
 import { GameBoard, type GuessFeedback } from './GameBoard';
@@ -45,14 +46,36 @@ export function GameScreen({ gameId }: { gameId: string }) {
 
   /* ---- REST snapshot ---- */
   const refresh = useCallback(async () => {
-    try {
+    const load = async () => {
       const data = await apiFetch<GameViewDto>(`/api/games/${gameId}`);
       meRef.current = data.me;
       setView(data);
       setMessages((prev) => mergeMessages(prev, data.messages));
       setFatal(null);
+      if (data.game.roomCode) saveActiveMatch({ roomCode: data.game.roomCode, gameId });
+    };
+
+    try {
+      await tryResumeUser();
+      await load();
     } catch (e) {
-      if (e instanceof ApiRequestError && [401, 403, 404].includes(e.status)) {
+      if (e instanceof ApiRequestError && [401, 403].includes(e.status)) {
+        const restored = await tryResumeUser();
+        if (restored) {
+          try {
+            await load();
+            return;
+          } catch (retryErr) {
+            if (retryErr instanceof ApiRequestError && [401, 403, 404].includes(retryErr.status)) {
+              setFatal({ message: retryErr.message, status: retryErr.status });
+            }
+            return;
+          }
+        }
+        setFatal({ message: e.message, status: e.status });
+        return;
+      }
+      if (e instanceof ApiRequestError && e.status === 404) {
         setFatal({ message: e.message, status: e.status });
       }
       // transient network errors: keep the last known state
@@ -96,11 +119,36 @@ export function GameScreen({ gameId }: { gameId: string }) {
           playMode: GameViewDto['game']['playMode'];
           winnerId: string | null;
           messages: GameMessageDto[];
+          opponentPersonaName: string | null;
+          opponentPersonaImageUrl: string | null;
+          opponentPersonaFocusX: number | null;
+          opponentPersonaFocusY: number | null;
+          opponentPersonaZoom: number | null;
+          ownPersonaName: string | null;
+          ownPersonaImageUrl: string | null;
+          ownPersonaFocusX: number | null;
+          ownPersonaFocusY: number | null;
+          ownPersonaZoom: number | null;
+          ownPersonaNameLength: number | null;
         }>;
         const turnStarted = payload as Partial<TurnStartedPayload>;
         if (viewLike.messages?.length) {
           setMessages((prev) => mergeMessages(prev, viewLike.messages!));
         }
+
+        const personaPatch = (v: GameViewDto): Partial<GameViewDto> => ({
+          opponentPersonaName: viewLike.opponentPersonaName ?? v.opponentPersonaName,
+          opponentPersonaImageUrl: viewLike.opponentPersonaImageUrl ?? v.opponentPersonaImageUrl,
+          opponentPersonaFocusX: viewLike.opponentPersonaFocusX ?? v.opponentPersonaFocusX,
+          opponentPersonaFocusY: viewLike.opponentPersonaFocusY ?? v.opponentPersonaFocusY,
+          opponentPersonaZoom: viewLike.opponentPersonaZoom ?? v.opponentPersonaZoom,
+          ownPersonaName: viewLike.ownPersonaName ?? v.ownPersonaName,
+          ownPersonaImageUrl: viewLike.ownPersonaImageUrl ?? v.ownPersonaImageUrl,
+          ownPersonaFocusX: viewLike.ownPersonaFocusX ?? v.ownPersonaFocusX,
+          ownPersonaFocusY: viewLike.ownPersonaFocusY ?? v.ownPersonaFocusY,
+          ownPersonaZoom: viewLike.ownPersonaZoom ?? v.ownPersonaZoom,
+          ownPersonaNameLength: viewLike.ownPersonaNameLength ?? v.ownPersonaNameLength,
+        });
 
         const finished =
           viewLike.status === 'FINISHED' || viewLike.status === 'DRAW';
@@ -108,6 +156,7 @@ export function GameScreen({ gameId }: { gameId: string }) {
           setView((v) =>
             v && {
               ...v,
+              ...personaPatch(v),
               game: {
                 ...v.game,
                 status: viewLike.status!,
@@ -137,6 +186,7 @@ export function GameScreen({ gameId }: { gameId: string }) {
           const status = viewLike.status ?? 'PLAYER_TURN';
           return {
             ...v,
+            ...personaPatch(v),
             game: {
               ...v.game,
               status,
@@ -207,7 +257,10 @@ export function GameScreen({ gameId }: { gameId: string }) {
   /* ---- finished → results ---- */
   const status = view?.game.status;
   useEffect(() => {
-    if (status === 'FINISHED' || status === 'DRAW') router.replace(`/game/${gameId}/results`);
+    if (status === 'FINISHED' || status === 'DRAW') {
+      clearActiveMatch();
+      router.replace(`/game/${gameId}/results`);
+    }
   }, [status, gameId, router]);
 
   /* ---- actions ---- */
@@ -246,9 +299,23 @@ export function GameScreen({ gameId }: { gameId: string }) {
         <Logo />
         <h1 className="font-display text-3xl font-bold">Играта не е достъпна</h1>
         <p className="text-muted">{fatal.message}</p>
-        <Link href={fatal.status === 401 ? '/login' : '/play'} className={buttonClasses('primary', 'md', 'mt-2')}>
-          {fatal.status === 401 ? 'Вход' : 'Към игрите'}
-        </Link>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+          {(fatal.status === 401 || fatal.status === 403) && (
+            <button
+              type="button"
+              className={buttonClasses('primary', 'md')}
+              onClick={() => {
+                setFatal(null);
+                void refresh();
+              }}
+            >
+              Опитай отново
+            </button>
+          )}
+          <Link href="/play" className={buttonClasses(fatal.status === 401 || fatal.status === 403 ? 'secondary' : 'primary', 'md')}>
+            Към игрите
+          </Link>
+        </div>
       </div>
     );
   }

@@ -8,8 +8,8 @@ function requiredSecret(name: string, fallbackDev: string): string {
 }
 
 export const config = {
-  port: Number(process.env.GAME_SERVER_PORT ?? 4002),
-  clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:3002',
+  port: Number(process.env.GAME_SERVER_PORT ?? 4001),
+  clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:3000',
   sessionSecret: requiredSecret('SESSION_SECRET', 'dev-only-auth-secret-change-me'),
   personaEncryptionKey: requiredSecret(
     'PERSONA_ENCRYPTION_KEY',

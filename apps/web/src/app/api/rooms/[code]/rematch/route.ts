@@ -19,7 +19,8 @@ export const POST = handle(
       if (!alreadyOpen.players.some((p) => p.userId === user.id)) {
         throw new ApiError('Не участвате в тази стая', 403);
       }
-      return ok({ room: serializeRoom(room, user.id) });
+      const freshOpen = await loadRoom(code);
+      return ok({ room: serializeRoom(freshOpen, user.id) });
     }
 
     const previous = room.games.find((g) => g.status === 'FINISHED' || g.status === 'DRAW');
@@ -33,7 +34,7 @@ export const POST = handle(
 
     await prisma.$transaction(async (tx) => {
       // Serialize rematch creators for this room (avoids twin WAITING games).
-      await tx.$executeRaw`SELECT 1 FROM "GameRoom" WHERE id = ${room.id}::uuid FOR UPDATE`;
+      await tx.$executeRaw`SELECT 1 FROM "GameRoom" WHERE id = ${room.id} FOR UPDATE`;
 
       const existing = await tx.game.findFirst({
         where: { roomId: room.id, status: { in: ['WAITING', 'READY'] } },

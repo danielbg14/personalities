@@ -34,7 +34,7 @@ export async function LandingHeaderAuth() {
         href="/profile"
         className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-surface"
       >
-        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-teal to-teal-deep text-xs font-bold text-[#04201c]">
+        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-teal to-teal-deep text-xs font-bold text-[#f4f7f7]">
           {initials(user.username)}
         </span>
         <span className="hidden max-w-[9rem] truncate text-sm font-medium sm:inline">{user.username}</span>

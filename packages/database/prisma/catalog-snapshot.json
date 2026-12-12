@@ -1,0 +1,312 @@
+{
+  "arts": {
+    "name": "Изкуство и кино",
+    "people": [
+      {
+        "name": "Винсент ван Гог",
+        "imageUrl": "/portraits/vinsent-van-gog.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Леонардо да Винчи",
+        "imageUrl": "/portraits/leonardo-da-vinchi.png",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Мерилин Монро",
+        "imageUrl": "/portraits/merilin-monro.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Стивън Спилбърг",
+        "imageUrl": "/portraits/stivan-spilbarg.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Фрида Кало",
+        "imageUrl": "/portraits/frida-kalo.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Чарли Чаплин",
+        "imageUrl": "/portraits/charli-chaplin.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      }
+    ]
+  },
+  "bulgaria": {
+    "name": "България",
+    "people": [
+      {
+        "name": "Васил Левски",
+        "imageUrl": "/portraits/vasil-levski.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Григор Димитров",
+        "imageUrl": "/portraits/grigor-dimitrov.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Димитър Бербатов",
+        "imageUrl": "/portraits/dimitar-berbatov.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Иван Вазов",
+        "imageUrl": "/portraits/ivan-vazov.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Никола Вапцаров",
+        "imageUrl": "/portraits/nikola-vaptsarov.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Паисий Хилендарски",
+        "imageUrl": "/portraits/paisiy-hilendarski.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 50,
+        "imageZoom": 1
+      },
+      {
+        "name": "Стефан Стамболов",
+        "imageUrl": "/portraits/stefan-stambolov.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Христо Ботев",
+        "imageUrl": "/portraits/hristo-botev.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      }
+    ]
+  },
+  "history": {
+    "name": "История",
+    "people": [
+      {
+        "name": "Абрахам Линкълн",
+        "imageUrl": "/portraits/abraham-linkaln.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Клементина Чърчил",
+        "imageUrl": "/portraits/klementina-charchil.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Махатма Ганди",
+        "imageUrl": "/portraits/mahatma-gandi.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Наполеон Бонапарт",
+        "imageUrl": "/portraits/napoleon-bonapart.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Нелсън Мандела",
+        "imageUrl": "/portraits/nelsan-mandela.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Уинстън Чърчил",
+        "imageUrl": "/portraits/uinstan-charchil.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Юлий Цезар",
+        "imageUrl": "/portraits/yuliy-tsezar.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      }
+    ]
+  },
+  "music": {
+    "name": "Музика",
+    "people": [
+      {
+        "name": "Арета Франклин",
+        "imageUrl": "/portraits/areta-franklin.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Волфганг Амадеус Моцарт",
+        "imageUrl": "/portraits/volfgang-amadeus-motsart.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Елвис Пресли",
+        "imageUrl": "/portraits/elvis-presli.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Лудвиг ван Бетховен",
+        "imageUrl": "/portraits/ludvig-van-bethoven.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Майкъл Джексън",
+        "imageUrl": "/portraits/maykal-dzheksan.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Фреди Меркюри",
+        "imageUrl": "/portraits/fredi-merkyuri.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      }
+    ]
+  },
+  "science": {
+    "name": "Наука",
+    "people": [
+      {
+        "name": "Ада Лъвлейс",
+        "imageUrl": "/portraits/ada-lavleys.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Алберт Айнщайн",
+        "imageUrl": "/portraits/albert-aynshtayn.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Галилео Галилей",
+        "imageUrl": "/portraits/galileo-galiley.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 50,
+        "imageZoom": 1
+      },
+      {
+        "name": "Исак Нютон",
+        "imageUrl": "/portraits/isak-nyuton.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Мария Кюри",
+        "imageUrl": "/portraits/mariya-kyuri.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Никола Тесла",
+        "imageUrl": "/portraits/nikola-tesla.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Стивън Хокинг",
+        "imageUrl": "/portraits/stivan-hoking.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Чарлз Дарвин",
+        "imageUrl": "/portraits/charlz-darvin.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      }
+    ]
+  },
+  "sports": {
+    "name": "Спорт",
+    "people": [
+      {
+        "name": "Диего Марадона",
+        "imageUrl": "/portraits/diego-maradona.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Майкъл Джордан",
+        "imageUrl": "/portraits/maykal-dzhordan.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Мохамед Али",
+        "imageUrl": "/portraits/mohamed-ali.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Пеле",
+        "imageUrl": "/portraits/pele.jpg",
+        "imageFocusX": 34,
+        "imageFocusY": 18,
+        "imageZoom": 1
+      },
+      {
+        "name": "Усейн Болт",
+        "imageUrl": "/portraits/useyn-bolt.jpg",
+        "imageFocusX": 50,
+        "imageFocusY": 50,
+        "imageZoom": 1
+      }
+    ]
+  }
+}

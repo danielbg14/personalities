@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AppHeader } from '@/components/nav/AppHeader';
 import { Button, buttonClasses } from '@/components/ui/Button';
-import { ApiRequestError, apiFetch, errorMessage, postJson } from '@/lib/client-api';
+import { ApiRequestError, apiFetch, errorMessage, postJson, tryResumeUser } from '@/lib/client-api';
 import type { GameHistoryDto, GameViewDto, RoomDto } from '@/lib/dto';
 import { Conversation } from './Conversation';
+import { PortraitImage } from './PortraitImage';
 
 type State =
   | { kind: 'loading' }
@@ -27,6 +28,7 @@ export function ResultsScreen({ gameId }: { gameId: string }) {
 
     async function load() {
       try {
+        await tryResumeUser();
         const view = await apiFetch<GameViewDto>(`/api/games/${gameId}`);
         let next: State;
         try {
@@ -37,12 +39,27 @@ export function ResultsScreen({ gameId }: { gameId: string }) {
           else throw e;
         }
         if (!cancelled) setState(next);
-      } catch (e) {
+      } catch (firstErr) {
+        let err: unknown = firstErr;
+        if (
+          err instanceof ApiRequestError &&
+          (err.status === 401 || err.status === 403) &&
+          (await tryResumeUser())
+        ) {
+          try {
+            const view = await apiFetch<GameViewDto>(`/api/games/${gameId}`);
+            const history = await apiFetch<GameHistoryDto>(`/api/games/${gameId}/history`);
+            if (!cancelled) setState({ kind: 'ready', view, history });
+            return;
+          } catch (retryErr) {
+            err = retryErr;
+          }
+        }
         if (!cancelled) {
           setState({
             kind: 'error',
-            message: errorMessage(e),
-            status: e instanceof ApiRequestError ? e.status : 0,
+            message: errorMessage(err),
+            status: err instanceof ApiRequestError ? err.status : 0,
           });
         }
       }
@@ -130,10 +147,25 @@ function Outcome({ view, history }: { view: GameViewDto; history: GameHistoryDto
     setLobbyBusy(true);
     setLobbyError(null);
     try {
+      await tryResumeUser();
       await postJson<{ room: RoomDto }>(`/api/rooms/${roomCode}/rematch`);
       router.push(`/room/${roomCode}`);
-    } catch (e) {
-      setLobbyError(errorMessage(e));
+    } catch (firstErr) {
+      let err: unknown = firstErr;
+      if (
+        err instanceof ApiRequestError &&
+        (err.status === 401 || err.status === 403) &&
+        (await tryResumeUser())
+      ) {
+        try {
+          await postJson<{ room: RoomDto }>(`/api/rooms/${roomCode}/rematch`);
+          router.push(`/room/${roomCode}`);
+          return;
+        } catch (retryErr) {
+          err = retryErr;
+        }
+      }
+      setLobbyError(errorMessage(err));
       setLobbyBusy(false);
     }
   }
@@ -157,8 +189,14 @@ function Outcome({ view, history }: { view: GameViewDto; history: GameHistoryDto
             <div className="mt-2 flex items-center gap-3">
               <div className="h-14 w-14 overflow-hidden rounded-xl border border-line bg-bg-3">
                 {w.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={w.imageUrl} alt={w.name ?? ''} className="h-full w-full object-cover" />
+                  <PortraitImage
+                    src={w.imageUrl}
+                    alt={w.name ?? ''}
+                    className="portrait-face--square"
+                    focusX={w.imageFocusX}
+                    focusY={w.imageFocusY}
+                    zoom={w.imageZoom}
+                  />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-muted">·</div>
                 )}
@@ -171,7 +209,7 @@ function Outcome({ view, history }: { view: GameViewDto; history: GameHistoryDto
 
       <section className="flex flex-col gap-3" aria-label="История на разговора">
         <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft">Отключена история</h2>
-        <div className="scrollbar-slim max-h-[28rem] overflow-y-auto rounded-2xl border border-line bg-black/20 p-3">
+        <div className="scrollbar-slim max-h-[28rem] overflow-y-auto rounded-2xl border border-line bg-bg-3/90 p-3">
           <Conversation
             messages={history.messages}
             isMine={isMine}

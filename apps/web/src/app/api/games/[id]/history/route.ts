@@ -36,6 +36,9 @@ export const GET = handle(async (_request: Request, { params }: { params: Promis
         nickname: p.nickname,
         name: row ? safeDecrypt(row.encryptedName) : null,
         imageUrl: row?.imageUrl ?? null,
+        imageFocusX: row?.imageFocusX ?? null,
+        imageFocusY: row?.imageFocusY ?? null,
+        imageZoom: row?.imageZoom ?? null,
         solvedAtTurn: row?.solvedAtTurn ?? null,
       };
     }),

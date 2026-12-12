@@ -34,8 +34,14 @@ export interface PlayerView {
   mePlayerId: string;
   opponentPersonaName: string | null;
   opponentPersonaImageUrl: string | null;
+  opponentPersonaFocusX: number | null;
+  opponentPersonaFocusY: number | null;
+  opponentPersonaZoom: number | null;
   ownPersonaName: string | null;
   ownPersonaImageUrl: string | null;
+  ownPersonaFocusX: number | null;
+  ownPersonaFocusY: number | null;
+  ownPersonaZoom: number | null;
   /** Length of the viewer's secret persona (never the letters) while the game is live. */
   ownPersonaNameLength: number | null;
   /** ask = your turn to question; wait = waiting for reply; answer = reply to their question */

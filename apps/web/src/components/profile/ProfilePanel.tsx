@@ -6,7 +6,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { apiFetch, errorMessage, fetchMe, postJson } from '@/lib/client-api';
+import { apiFetch, clearClientAuthState, errorMessage, fetchMe, postJson } from '@/lib/client-api';
 import type { ProfileGameDto, PublicUserDto, StatisticsDto } from '@/lib/dto';
 import { RESULT_LABELS, formatDate, initials, winRate } from '@/lib/format';
 
@@ -88,6 +88,7 @@ export function ProfilePanel() {
         try {
           await postJson('/api/auth/logout');
         } finally {
+          clearClientAuthState();
           router.push('/');
           router.refresh();
         }
@@ -116,7 +117,7 @@ function ProfileView({
       {/* identity */}
       <header className="flex flex-wrap items-center gap-5">
         <span
-          className="grid size-20 shrink-0 place-items-center rounded-full bg-gradient-to-br from-teal to-teal-deep bg-cover bg-center font-display text-3xl font-extrabold text-[#04201c] shadow-[0_0_40px_-6px_var(--teal-glow)]"
+          className="grid size-20 shrink-0 place-items-center rounded-full bg-gradient-to-br from-teal to-teal-deep bg-cover bg-center font-display text-3xl font-extrabold text-[var(--on-accent)] shadow-[0_0_40px_-6px_var(--teal-glow)]"
           style={user.avatarUrl ? { backgroundImage: `url("${user.avatarUrl}")` } : undefined}
           aria-hidden
         >

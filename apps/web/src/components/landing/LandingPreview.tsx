@@ -1,62 +1,71 @@
-/** Right-side mock of the live game board — shows the product at a glance. */
+/** Hero visual: overlapping portrait dossier, not a chat mock. */
 export function LandingPreview() {
+  const frames: Array<{
+    name: string;
+    rot: string;
+    delay: string;
+    src?: string;
+    mystery?: boolean;
+  }> = [
+    {
+      name: 'Айнщайн',
+      rot: '-6deg',
+      delay: '0s',
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Albert%20Einstein%20Head.jpg?width=320',
+    },
+    {
+      name: 'Кюри',
+      rot: '3deg',
+      delay: '0.15s',
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Marie%20Curie%20(1903).jpg?width=320',
+    },
+    { name: '???', rot: '-2deg', delay: '0.3s', mystery: true },
+  ];
+
   return (
     <div
-      className="rise-in relative w-full overflow-hidden rounded-[1.35rem] border border-line-strong bg-[#071018]/shadow-[0_30px_80px_-40px_rgb(0_0_0/0.85),inset_0_1px_0_rgb(255_255_255/0.06)]"
-      style={{ animationDelay: '0.22s' }}
+      className="rise-in relative mx-auto w-full max-w-md lg:max-w-none"
+      style={{ animationDelay: '0.18s' }}
       aria-hidden
     >
-      <div className="flex items-center justify-between border-b border-line px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-teal" />
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Жива партия</span>
-        </div>
-        <span className="font-mono text-sm tabular-nums text-amber">00:42</span>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 border-b border-line px-4 py-4">
-        <div>
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted">Опонентът е</p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-amber sm:text-3xl">жираф</p>
-        </div>
-        <div className="text-right">
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted">Ти си</p>
-          <p className="mt-1 font-mono text-2xl font-bold tracking-[0.35em] text-ink/30 sm:text-3xl">????</p>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-3 px-4 py-4">
-        <div className="msg-in self-start max-w-[88%]" style={{ animationDelay: '0.45s' }}>
-          <p className="mb-1 text-[0.65rem] text-muted">Ти питаш</p>
-          <p className="rounded-2xl rounded-bl-md border border-teal/35 bg-teal/10 px-3.5 py-2.5 text-sm text-ink">
-            Живо същество ли съм?
-          </p>
-        </div>
-        <div className="msg-in self-end max-w-[88%] text-right" style={{ animationDelay: '0.75s' }}>
-          <p className="mb-1 text-[0.65rem] text-muted">Опонентът отговаря</p>
-          <p className="rounded-2xl rounded-br-md border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-ink-soft">
-            Да — и си висок.
-          </p>
-        </div>
-        <div className="msg-in self-start max-w-[88%]" style={{ animationDelay: '1.05s' }}>
-          <p className="mb-1 text-[0.65rem] text-muted">Ти питаш пак</p>
-          <p className="rounded-2xl rounded-bl-md border border-teal/35 bg-teal/10 px-3.5 py-2.5 text-sm text-ink">
-            Живея ли в Африка?
-          </p>
-        </div>
-        <div
-          className="msg-in float-y mt-1 self-start"
-          style={{ animationDelay: '1.35s', ['--r' as string]: '-1deg' }}
-        >
-          <p className="turn-pulse inline-flex items-center gap-2 rounded-xl border border-amber/45 bg-amber/15 px-3.5 py-2 font-display text-base font-bold text-amber">
-            <span className="text-[0.65rem] font-semibold uppercase tracking-widest text-amber/70">Познаваш</span>
-            жираф
-          </p>
-        </div>
-      </div>
-
-      <div className="border-t border-line px-4 py-3 text-center text-xs text-muted">
-        Въпрос → отговор → смяна на ролите · 60 сек
+      <div className="relative aspect-[4/5] w-full">
+        {frames.map((f, i) => (
+          <div
+            key={f.name}
+            className="portrait-drift dossier absolute overflow-hidden"
+            style={{
+              width: '68%',
+              top: `${8 + i * 10}%`,
+              left: `${8 + i * 12}%`,
+              zIndex: i + 1,
+              ['--tilt' as string]: f.rot,
+              animationDelay: f.delay,
+              transform: `rotate(${f.rot})`,
+            }}
+          >
+            <div className="aspect-[3/4] w-full bg-bg-2">
+              {f.mystery || !f.src ? (
+                <div className="flex h-full flex-col items-center justify-center gap-3 bg-[linear-gradient(145deg,#1c2330,#0f5c63)] p-6 text-center text-[#f1f2f4]">
+                  <p className="font-display text-5xl italic opacity-80">?</p>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] opacity-70">Ти си</p>
+                  <p className="font-mono text-lg tracking-[0.35em] opacity-50">••••••</p>
+                </div>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={f.src}
+                  alt=""
+                  className="portrait-face reveal-wipe h-full w-full"
+                  style={{ animationDelay: f.delay }}
+                />
+              )}
+            </div>
+            <div className="flex items-center justify-between border-t border-line px-3 py-2">
+              <p className="font-display text-lg font-semibold tracking-tight text-ink">{f.name}</p>
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted">досие</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

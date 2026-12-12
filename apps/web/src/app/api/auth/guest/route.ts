@@ -2,7 +2,7 @@ import { guestSchema } from '@/lib/validation';
 import { handle, ok, parseBody } from '@/lib/api';
 import { isUniqueViolation, toPublicUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { createSession } from '@/lib/session';
+import { createGuestResumeToken, createSession } from '@/lib/session';
 
 function randomDigits(length: number): string {
   let out = '';
@@ -21,7 +21,13 @@ export const POST = handle(async (request: Request) => {
         data: { username, isGuest: true, statistics: { create: {} } },
       });
       await createSession(user.id);
-      return ok({ user: toPublicUser(user) }, 201);
+      return ok(
+        {
+          user: toPublicUser(user),
+          resumeToken: createGuestResumeToken(user.id),
+        },
+        201,
+      );
     } catch (e) {
       if (!isUniqueViolation(e)) throw e;
     }

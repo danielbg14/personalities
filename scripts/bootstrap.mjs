@@ -18,20 +18,27 @@ import {
  *   pnpm bootstrap
  *   pnpm bootstrap:local
  *   pnpm bootstrap:local --docker
+ *   pnpm bootstrap:local --native
  *   pnpm bootstrap:local "postgresql://user:pass@localhost:5432/personalities"
  *   pnpm bootstrap:remote
  *   pnpm bootstrap:remote "postgresql://..."
  *
- * Interactive flow: choose mode → install → env → DB → seed → build
+ * Interactive flow: Local/Remote → (if Local) Docker / already installed → install → env → DB → seed → build
  */
 
 const args = process.argv.slice(2).filter((a) => a !== '--');
 const flagLocal = args.includes('--local') || process.env.DB_LOCAL === '1';
 const flagRemote = args.includes('--remote') || process.env.DB_REMOTE === '1';
 const flagDocker = args.includes('--docker') || process.env.DB_DOCKER === '1';
+const flagNative = args.includes('--native') || process.env.DB_NATIVE === '1';
 const urlArg = args.find((a) => looksLikePostgresUrl(a));
 const skipInstall = args.includes('--skip-install');
 const skipBuild = args.includes('--skip-build');
+
+if (flagDocker && flagNative) {
+  console.error('Use --docker or --native, not both.');
+  process.exit(1);
+}
 
 async function chooseMode() {
   if (flagLocal && !flagRemote) return 'local';
@@ -39,14 +46,37 @@ async function chooseMode() {
   if (urlArg && !isLocalHost(parseDatabaseHost(urlArg))) return 'remote';
   if (urlArg && isLocalHost(parseDatabaseHost(urlArg))) return 'local';
 
+  while (true) {
+    console.log('');
+    console.log('  Personalities setup — choose database:');
+    console.log('    1) Local   (Postgres on this machine)');
+    console.log('    2) Remote  (Neon / Supabase / Railway / …)');
+    console.log('');
+
+    const answer = (await ask('  Choice [1/2]: ')).trim();
+
+    if (answer === '2' || /^r/i.test(answer)) return 'remote';
+    if (answer === '1' || /^l/i.test(answer)) return 'local';
+
+    console.error('\n  Invalid choice. Please enter 1 or 2.');
+  }
+}
+
+/** After Local: Docker container vs already-installed Postgres. */
+async function chooseLocalRuntime() {
+  if (flagDocker) return 'docker';
+  if (flagNative) return 'native';
+  // Custom local URL ⇒ assume an existing install
+  if (urlArg && isLocalHost(parseDatabaseHost(urlArg))) return 'native';
+
   console.log('');
-  console.log('  Personalities setup — choose database:');
-  console.log('    1) Local   (Postgres on this machine; Docker only if needed)');
-  console.log('    2) Remote  (Neon / Supabase / Railway / …)');
+  console.log('  Local Postgres — how?');
+  console.log('    1) Docker             (start via docker compose)');
+  console.log('    2) Already installed  (use Postgres already on this machine)');
   console.log('');
   const answer = await ask('  Choice [1/2]: ');
-  if (answer === '2' || /^r/i.test(answer)) return 'remote';
-  if (answer === '1' || /^l/i.test(answer) || answer === '') return 'local';
+  if (answer === '1' || /^d/i.test(answer)) return 'docker';
+  if (answer === '2' || /^a/i.test(answer) || /^n/i.test(answer) || answer === '') return 'native';
   console.error('  Answer with 1 or 2.');
   process.exit(1);
 }
@@ -99,6 +129,7 @@ async function main() {
 
   // Ask first (before install), matching README
   const mode = await chooseMode();
+  const localRuntime = mode === 'local' ? await chooseLocalRuntime() : null;
   const url = mode === 'local' ? await resolveLocalUrl() : await resolveRemoteUrl();
 
   console.log('→ env files');
@@ -112,8 +143,13 @@ async function main() {
   }
 
   if (mode === 'local') {
-    console.log('→ mode: LOCAL Postgres (native, or Docker if needed)');
-    run(flagDocker ? 'pnpm db:setup:local -- --docker' : 'pnpm db:setup:local');
+    if (localRuntime === 'docker') {
+      console.log('→ mode: LOCAL via Docker');
+      run('pnpm db:setup:local -- --docker');
+    } else {
+      console.log('→ mode: LOCAL (already installed Postgres)');
+      run('pnpm db:setup:local -- --native');
+    }
   } else {
     console.log('→ mode: REMOTE');
     run('pnpm db:setup:remote');

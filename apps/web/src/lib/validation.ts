@@ -33,9 +33,69 @@ export const guestSchema = z.object({
     .optional(),
 });
 
+export const resumeGuestSchema = z.object({
+  userId: z.string().min(1, 'Липсва потребител'),
+  token: z.string().min(1, 'Липсва ключ за продължаване'),
+});
+
 export const loginSchema = z.object({
   emailOrUsername: z.string({ required_error: 'Въведете имейл или потребителско име' }).trim().min(1, 'Въведете имейл или потребителско име'),
   password: z.string({ required_error: 'Паролата е задължителна' }).min(1, 'Паролата е задължителна'),
+});
+
+export const adminLoginSchema = z.object({
+  username: z.string({ required_error: 'Въведете потребителско име' }).trim().min(1, 'Въведете потребителско име'),
+  password: z.string({ required_error: 'Паролата е задължителна' }).min(1, 'Паролата е задължителна'),
+});
+
+const focusSchema = z.coerce.number().min(0, 'Минимум 0').max(100, 'Максимум 100');
+
+/** Absolute http(s) or local public path (/portraits/…). */
+const imageUrlField = z.preprocess(
+  (v) => (v === '' || v === undefined ? null : v),
+  z
+    .string()
+    .trim()
+    .refine(
+      (u) => /^https?:\/\//i.test(u) || /^\/portraits\/[A-Za-z0-9._-]+$/i.test(u),
+      'Невалиден URL (http(s) или /portraits/…)',
+    )
+    .nullable(),
+);
+
+export const personalityCreateSchema = z.object({
+  name: z
+    .string({ required_error: 'Името е задължително' })
+    .trim()
+    .min(1, 'Името е задължително')
+    .max(80, 'Името трябва да е най-много 80 символа'),
+  imageUrl: imageUrlField,
+  categoryId: z.preprocess(
+    (v) => (v === '' || v === undefined ? null : v),
+    z.string().uuid('Невалидна категория').nullable(),
+  ),
+  imageFocusX: focusSchema.default(50),
+  imageFocusY: focusSchema.default(18),
+  imageZoom: z.coerce.number().min(1, 'Минимум 1').max(3, 'Максимум 3').default(1),
+  locale: z.string().trim().min(2).max(8).default('bg'),
+});
+
+export const personalityUpdateSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, 'Името е задължително')
+    .max(80, 'Името трябва да е най-много 80 символа')
+    .optional(),
+  imageUrl: imageUrlField.optional(),
+  categoryId: z.preprocess(
+    (v) => (v === '' || v === undefined ? null : v),
+    z.string().uuid('Невалидна категория').nullable(),
+  ).optional(),
+  imageFocusX: focusSchema.optional(),
+  imageFocusY: focusSchema.optional(),
+  imageZoom: z.coerce.number().min(1, 'Минимум 1').max(3, 'Максимум 3').optional(),
+  locale: z.string().trim().min(2).max(8).optional(),
 });
 
 export const personaModeSchema = z.enum(['RANDOM', 'CATEGORY', 'CUSTOM'], {
