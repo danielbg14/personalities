@@ -1,4 +1,4 @@
-# MindTag – Development Roadmap & Task Breakdown
+# Personalities – Development Roadmap & Task Breakdown
 
 ## Phase 1 – Project Foundation ✅
 
@@ -11,7 +11,7 @@
 - [x] `packages/game-logic` – normalizeGuess, turns helpers + tests
 - [x] `.env.example`, root scripts (`bootstrap` / `fresh` / `clean`), README
 - [x] CI: lint + typecheck + test + build on PR
-- [x] Push to GitHub remote `mindtag`
+- [x] Push to GitHub remote `personalities`
 
 ## Phase 2 – UI/UX ✅
 
@@ -35,7 +35,7 @@
 ## Phase 4 – Core Game Engine ✅
 
 - [x] Word assignment (random / category / custom)
-- [x] Encrypt + store `GameWord`
+- [x] Encrypt + store `GamePersona`
 - [x] Turn start/end FSM
 - [x] Free-text question / answer persistence
 - [x] Guess normalize + check
@@ -87,6 +87,6 @@
 | Timer expires | Next turn | Engine test |
 | Max turns reached | Draw | Engine test |
 | Disconnect | Reconnect possible | Socket reconnect handlers |
-| View own secret word mid-game | Denied | Engine test |
+| View own secret persona mid-game | Denied | Engine test |
 | History before end | Denied | API 403 |
 | Duplicate Socket/client event | Processed once | Engine test |

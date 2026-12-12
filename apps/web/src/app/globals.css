@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/*  MindTag design tokens — dark, atmospheric, teal + amber            */
+/*  Personalities design tokens — dark, atmospheric, teal + amber            */
 /* ------------------------------------------------------------------ */
 :root {
-  --bg: #05090d;
-  --bg-2: #0a1219;
-  --bg-3: #101b24;
+  --bg: #100e0c;
+  --bg-2: #17130f;
+  --bg-3: #211c16;
 
   --surface: rgb(255 255 255 / 0.04);
   --surface-2: rgb(255 255 255 / 0.07);
@@ -14,16 +14,18 @@
   --line: rgb(255 255 255 / 0.09);
   --line-strong: rgb(255 255 255 / 0.16);
 
-  --ink: #e9f3f1;
-  --ink-soft: #c3d4d2;
-  --muted: #86a0a6;
+  --ink: #f3ebe3;
+  --ink-soft: #d4c6b8;
+  --muted: #9a8b7c;
 
-  --teal: #2dd4bf;
-  --teal-deep: #0f766e;
-  --teal-glow: rgb(45 212 191 / 0.35);
-  --amber: #f59e0b;
-  --amber-soft: #fbbf24;
-  --amber-glow: rgb(245 158 11 / 0.35);
+  --teal: #7d9b76;
+  --teal-deep: #4f6b49;
+  --teal-glow: rgb(125 155 118 / 0.35);
+  --amber: #c4784a;
+  --amber-soft: #d4926a;
+  --amber-glow: rgb(196 120 74 / 0.35);
+  --sage: #7d9b76;
+  --copper: #c4784a;
   --danger: #fb7185;
 
   --radius: 14px;
@@ -44,6 +46,8 @@
   --color-teal: var(--teal);
   --color-teal-deep: var(--teal-deep);
   --color-amber: var(--amber);
+  --color-sage: var(--sage);
+  --color-copper: var(--copper);
   --color-danger: var(--danger);
 
   --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;

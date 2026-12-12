@@ -1,6 +1,6 @@
 'use client';
 
-import type { PlayMode } from '@mindtag/shared';
+import type { PlayMode } from '@personalities/shared';
 import { PLAY_MODE_HINTS, PLAY_MODE_LABELS } from '@/lib/format';
 
 const MODES: PlayMode[] = ['ALTERNATING', 'FIXED_ASKER'];

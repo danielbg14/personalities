@@ -1,1 +1,1 @@
-export { prisma } from '@mindtag/database';
+export { prisma } from '@personalities/database';

@@ -1,4 +1,4 @@
-import type { User } from '@mindtag/database';
+import type { User } from '@personalities/database';
 import { ApiError } from './api';
 import { prisma } from './prisma';
 import { getSession } from './session';

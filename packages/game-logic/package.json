@@ -1,5 +1,5 @@
 {
-  "name": "@mindtag/game-logic",
+  "name": "@personalities/game-logic",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
     "lint": "echo \"no lint yet\""
   },
   "dependencies": {
-    "@mindtag/shared": "workspace:*"
+    "@personalities/shared": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.8.2",

@@ -1,11 +1,11 @@
-# MindTag – Product Specification (MVP 1.0)
+# Personalities – Product Specification (MVP 1.0)
 
 **Status:** MVP 1.0 implemented (local)  
 **Language (MVP UI):** Bulgarian, with i18n-ready architecture
 
 ## Product
 
-MindTag is a real-time 1v1 word-guessing conversation game. Each player sees the opponent's secret word and must discover their own word by asking free-text questions. The server owns game state; secret words are never exposed to their owners before the end.
+Personalities is a real-time 1v1 word-guessing conversation game. Each player sees the opponent's secret persona and must discover their own word by asking free-text questions. The server owns game state; secret personas are never exposed to their owners before the end.
 
 ## Core loop
 
@@ -68,7 +68,7 @@ MindTag is a real-time 1v1 word-guessing conversation game. Each player sees the
 | Profiles | Public social profiles |
 | Random words | AI-generated words |
 | Categories | User-defined categories |
-| Custom words | Public user word bank |
+| Custom personas | Public user word bank |
 | Live conversation | Voice chat |
 | Timer | Video |
 | Game history | Animated replay |

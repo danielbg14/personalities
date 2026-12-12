@@ -1,4 +1,4 @@
-# MindTag – Game Rules (MVP 1.1)
+# Personalities – Game Rules (MVP 1.1)
 
 ## Overview
 
@@ -25,13 +25,13 @@ One player keeps asking until they guess correctly, then the opponent becomes as
 
 ## Final rules
 
-1. Each player receives a secret word.
+1. Each player receives a secret persona.
 2. Players see the **opponent's** word (never their own before the end).
 3. A randomly chosen player starts as the asker.
 4. The asker sends **exactly one** free-text question, then waits.
 5. The opponent answers with free text.
 6. **ALTERNATING:** after the answer, roles swap. **FIXED_ASKER:** asker keeps asking until they solve, then handoff.
-7. On ask phase, a player may also guess their own secret word (before or instead of asking).
+7. On ask phase, a player may also guess their own secret persona (before or instead of asking).
 8. Every turn has a **60-second** limit covering ask + answer + optional guesses.
 9. Correct guess: ends the game in ALTERNATING; in FIXED_ASKER records `solvedAtTurn` and may hand off.
 10. Reaching the maximum number of turns ends the game in a draw (if still unfinished).
@@ -67,7 +67,7 @@ Only the asker may ask or guess. Only the non-asker may answer while a question 
 
 Normalize Unicode, trim whitespace, strip punctuation, compare case-insensitively.
 
-Examples for secret word `Жираф`:
+Examples for secret persona `Жираф`:
 
 | Guess | Result |
 |-------|--------|

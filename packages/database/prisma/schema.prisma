@@ -31,7 +31,7 @@ enum TurnEndReason {
   GAME_ENDED
 }
 
-enum WordSource {
+enum PersonaSource {
   RANDOM
   CATEGORY
   CUSTOM
@@ -59,8 +59,8 @@ model User {
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
-  players      GamePlayer[]
-  statistics   UserStatistics?
+  players    GamePlayer[]
+  statistics UserStatistics?
 }
 
 model UserStatistics {
@@ -77,57 +77,58 @@ model UserStatistics {
 }
 
 model Category {
-  id    String @id @default(uuid())
-  slug  String @unique
-  name  String
-  words Word[]
+  id            String         @id @default(uuid())
+  slug          String         @unique
+  name          String
+  personalities Personality[]
 }
 
-model Word {
+model Personality {
   id         String    @id @default(uuid())
-  text       String
+  name       String
+  imageUrl   String?
   locale     String    @default("bg")
   categoryId String?
   category   Category? @relation(fields: [categoryId], references: [id])
 
-  @@unique([text, locale])
+  @@unique([name, locale])
   @@index([categoryId])
 }
 
 model GameRoom {
-  id         String     @id @default(uuid())
-  code       String     @unique
-  status     RoomStatus @default(OPEN)
-  hostId     String?
-  wordMode   WordSource @default(RANDOM)
-  playMode   PlayMode   @default(ALTERNATING)
-  categoryId String?
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
+  id          String        @id @default(uuid())
+  code        String        @unique
+  status      RoomStatus    @default(OPEN)
+  hostId      String?
+  personaMode PersonaSource @default(RANDOM)
+  playMode    PlayMode      @default(ALTERNATING)
+  categoryId  String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   games Game[]
 }
 
 model Game {
-  id              String     @id @default(uuid())
+  id              String        @id @default(uuid())
   roomId          String
-  status          GameStatus @default(WAITING)
+  status          GameStatus    @default(WAITING)
   currentPlayerId String?
-  currentTurn     Int        @default(1)
-  maxTurns        Int        @default(20)
+  currentTurn     Int           @default(1)
+  maxTurns        Int           @default(20)
   turnStartedAt   DateTime?
   turnEndsAt      DateTime?
   winnerId        String?
-  wordMode        WordSource @default(RANDOM)
-  playMode        PlayMode   @default(ALTERNATING)
+  personaMode     PersonaSource @default(RANDOM)
+  playMode        PlayMode      @default(ALTERNATING)
   categoryId      String?
   startedAt       DateTime?
   endedAt         DateTime?
-  createdAt       DateTime   @default(now())
+  createdAt       DateTime      @default(now())
 
   room     GameRoom      @relation(fields: [roomId], references: [id])
   turns    GameTurn[]
-  words    GameWord[]
+  personas GamePersona[]
   players  GamePlayer[]
   messages GameMessage[]
 
@@ -135,14 +136,15 @@ model Game {
 }
 
 model GamePlayer {
-  id                    String  @id @default(uuid())
-  gameId                String
-  userId                String?
-  seat                  Int
-  nickname              String
-  isReady               Boolean @default(false)
-  isHost                Boolean @default(false)
-  customWordForOpponent String?
+  id                       String  @id @default(uuid())
+  gameId                   String
+  userId                   String?
+  seat                     Int
+  nickname                 String
+  isReady                  Boolean @default(false)
+  isHost                   Boolean @default(false)
+  customPersonaForOpponent String?
+  customPersonaImageUrl    String?
 
   game Game  @relation(fields: [gameId], references: [id], onDelete: Cascade)
   user User? @relation(fields: [userId], references: [id])
@@ -184,14 +186,14 @@ model GameMessage {
   @@index([gameId, createdAt])
 }
 
-model GameWord {
-  id            String     @id @default(uuid())
+model GamePersona {
+  id            String        @id @default(uuid())
   gameId        String
   playerId      String
-  wordId        String?
-  encryptedWord String
-  source        WordSource
-  /** Turn number when this player correctly guessed their word (FIXED_ASKER). */
+  personalityId String?
+  encryptedName String
+  imageUrl      String?
+  source        PersonaSource
   solvedAtTurn  Int?
 
   game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)

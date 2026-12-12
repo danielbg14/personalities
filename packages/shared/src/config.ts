@@ -1,4 +1,4 @@
-/** Authoritative product defaults for MindTag 1.0 */
+/** Authoritative product defaults for Personalities 1.0 */
 export const GAME_CONFIG = {
   maxPlayers: 2,
   turnDurationMs: 60_000,

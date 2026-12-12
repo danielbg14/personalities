@@ -1,4 +1,4 @@
-# MindTag – HTTP API (MVP outline)
+# Personalities – HTTP API (MVP outline)
 
 REST lives primarily in `apps/web` (Next.js route handlers). Realtime gameplay uses Socket.IO on `apps/game-server`.
 

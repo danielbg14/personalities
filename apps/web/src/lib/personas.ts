@@ -1,8 +1,8 @@
-import { decryptWord } from '@mindtag/game-logic';
+import { decryptWord } from '@personalities/game-logic';
 import { ApiError } from './api';
 
 export function getWordKey(): string {
-  const key = process.env.WORD_ENCRYPTION_KEY;
+  const key = process.env.PERSONA_ENCRYPTION_KEY;
   if (!key) {
     if (process.env.NODE_ENV === 'production') throw new ApiError('Липсва конфигурация за думите', 500);
     return 'dev-only-change-me-32chars-min!!';

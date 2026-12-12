@@ -18,7 +18,7 @@ import {
  *   pnpm bootstrap
  *   pnpm bootstrap:local
  *   pnpm bootstrap:local --docker
- *   pnpm bootstrap:local "postgresql://user:pass@localhost:5432/mindtag"
+ *   pnpm bootstrap:local "postgresql://user:pass@localhost:5432/personalities"
  *   pnpm bootstrap:remote
  *   pnpm bootstrap:remote "postgresql://..."
  *
@@ -40,7 +40,7 @@ async function chooseMode() {
   if (urlArg && isLocalHost(parseDatabaseHost(urlArg))) return 'local';
 
   console.log('');
-  console.log('  MindTag setup — choose database:');
+  console.log('  Personalities setup — choose database:');
   console.log('    1) Local   (Postgres on this machine; Docker only if needed)');
   console.log('    2) Remote  (Neon / Supabase / Railway / …)');
   console.log('');
@@ -95,7 +95,7 @@ async function resolveRemoteUrl() {
 }
 
 async function main() {
-  console.log('→ MindTag bootstrap');
+  console.log('→ Personalities bootstrap');
 
   // Ask first (before install), matching README
   const mode = await chooseMode();

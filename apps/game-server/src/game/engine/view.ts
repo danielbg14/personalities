@@ -4,11 +4,11 @@ import type {
   GamePlayer,
   GameRoom,
   GameTurn,
-  GameWord,
+  GamePersona,
   PrismaClient,
-} from '@mindtag/database';
-import { decryptWord } from '@mindtag/game-logic';
-import type { PlayMode, TurnPhase } from '@mindtag/shared';
+} from '@personalities/database';
+import { decryptWord } from '@personalities/game-logic';
+import type { PlayMode, TurnPhase } from '@personalities/shared';
 import { config } from '../../config.js';
 import type { PlayerView, PublicMessage, PublicPlayer } from './types.js';
 
@@ -17,7 +17,7 @@ type MessageWithTurn = GameMessage & { turn?: Pick<GameTurn, 'turnNumber'> | nul
 type GameBundle = Game & {
   room: GameRoom;
   players: GamePlayer[];
-  words: GameWord[];
+  personas: GamePersona[];
   messages: MessageWithTurn[];
 };
 
@@ -33,25 +33,24 @@ function resolvePhase(game: GameBundle, viewerPlayerId: string): TurnPhase {
     !!question &&
     onThisTurn.some((m) => m.type === 'ANSWER' && m.createdAt >= question.createdAt);
 
-  // No question yet → asker asks, opponent waits
   if (!question) return amAsker ? 'ask' : 'wait';
-  // Question sent, waiting for reply → asker waits, opponent answers
   if (!hasAnswer) return amAsker ? 'wait' : 'answer';
-  // Answer already in (brief race before turn advance)
   return amAsker ? 'wait' : 'ask';
 }
 
 export function buildPlayerView(game: GameBundle, viewerPlayerId: string): PlayerView {
   const finished = game.status === 'FINISHED' || game.status === 'DRAW';
   const opponent = game.players.find((p) => p.id !== viewerPlayerId);
-  const myWord = game.words.find((w) => w.playerId === viewerPlayerId);
-  const opponentWordRow = opponent
-    ? game.words.find((w) => w.playerId === opponent.id)
+  const myPersona = game.personas.find((p) => p.playerId === viewerPlayerId);
+  const opponentRow = opponent
+    ? game.personas.find((p) => p.playerId === opponent.id)
     : undefined;
 
-  let opponentWord: string | null = null;
-  let ownWord: string | null = null;
-  let ownWordLength: number | null = null;
+  let opponentPersonaName: string | null = null;
+  let opponentPersonaImageUrl: string | null = null;
+  let ownPersonaName: string | null = null;
+  let ownPersonaImageUrl: string | null = null;
+  let ownPersonaNameLength: number | null = null;
 
   const started =
     game.status === 'PLAYER_TURN' ||
@@ -59,13 +58,17 @@ export function buildPlayerView(game: GameBundle, viewerPlayerId: string): Playe
     game.status === 'FINISHED' ||
     game.status === 'DRAW';
 
-  if (started && opponentWordRow) {
-    opponentWord = decryptWord(opponentWordRow.encryptedWord, config.wordEncryptionKey);
+  if (started && opponentRow) {
+    opponentPersonaName = decryptWord(opponentRow.encryptedName, config.personaEncryptionKey);
+    opponentPersonaImageUrl = opponentRow.imageUrl ?? null;
   }
-  if (myWord && started) {
-    const secret = decryptWord(myWord.encryptedWord, config.wordEncryptionKey);
-    ownWordLength = secret.length;
-    if (finished) ownWord = secret;
+  if (myPersona && started) {
+    const secret = decryptWord(myPersona.encryptedName, config.personaEncryptionKey);
+    ownPersonaNameLength = secret.length;
+    if (finished) {
+      ownPersonaName = secret;
+      ownPersonaImageUrl = myPersona.imageUrl ?? null;
+    }
   }
 
   const players: PublicPlayer[] = game.players.map((p) => ({
@@ -99,9 +102,11 @@ export function buildPlayerView(game: GameBundle, viewerPlayerId: string): Playe
     turnEndsAt: game.turnEndsAt?.toISOString() ?? null,
     winnerId: game.winnerId,
     mePlayerId: viewerPlayerId,
-    opponentWord,
-    ownWord,
-    ownWordLength,
+    opponentPersonaName,
+    opponentPersonaImageUrl,
+    ownPersonaName,
+    ownPersonaImageUrl,
+    ownPersonaNameLength,
     phase: resolvePhase(game, viewerPlayerId),
     players,
     messages,
@@ -115,7 +120,7 @@ export async function loadGameBundle(prisma: PrismaClient, gameId: string): Prom
     include: {
       room: true,
       players: { orderBy: { seat: 'asc' } },
-      words: true,
+      personas: true,
       messages: {
         orderBy: { createdAt: 'asc' },
         include: { turn: { select: { turnNumber: true } } },

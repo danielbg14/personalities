@@ -1,4 +1,4 @@
-# MindTag – Database (PostgreSQL + Prisma)
+# Personalities – Database (PostgreSQL + Prisma)
 
 ## Core models (gameplay)
 
@@ -15,13 +15,13 @@ model Game {
   turnStartedAt   DateTime?
   turnEndsAt      DateTime?
   winnerId        String?
-  wordMode        WordSource @default(RANDOM)
+  personaMode        PersonaSource @default(RANDOM)
   playMode        PlayMode   @default(ALTERNATING)
   startedAt       DateTime?
   endedAt         DateTime?
 
   turns           GameTurn[]
-  words           GameWord[]
+  words           GamePersona[]
   players         GamePlayer[]
   messages        GameMessage[]
 
@@ -65,16 +65,16 @@ model GameMessage {
 }
 ```
 
-### GameWord
+### GamePersona
 
 ```prisma
-model GameWord {
+model GamePersona {
   id            String     @id @default(uuid())
   gameId        String
   playerId      String
   wordId        String?
-  encryptedWord String
-  source        WordSource
+  encryptedName String
+  source        PersonaSource
   solvedAtTurn  Int?       // FIXED_ASKER: turn when this player guessed correctly
 
   game          Game       @relation(fields: [gameId], references: [id])
@@ -115,7 +115,7 @@ enum TurnEndReason {
   GAME_ENDED
 }
 
-enum WordSource {
+enum PersonaSource {
   RANDOM
   CATEGORY
   CUSTOM
@@ -146,7 +146,7 @@ DB only:
 
 ```bash
 pnpm db:setup:local
-pnpm db:setup:local "postgresql://user:pass@localhost:5432/mindtag"
+pnpm db:setup:local "postgresql://user:pass@localhost:5432/personalities"
 pnpm db:setup:remote "postgresql://USER:PASS@HOST/db?sslmode=require"
 ```
 

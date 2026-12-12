@@ -28,7 +28,7 @@ export const POST = handle(
 
       await tx.gamePlayer.update({
         where: { id: remaining.id },
-        data: { seat: 0, isHost: true, isReady: false, customWordForOpponent: null },
+        data: { seat: 0, isHost: true, isReady: false, customPersonaForOpponent: null },
       });
       await tx.gameRoom.update({
         where: { id: room.id },

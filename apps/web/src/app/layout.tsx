@@ -20,10 +20,10 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: 'MindTag – играта на тайните думи',
-    template: '%s · MindTag',
+    default: 'Personalities – играта на тайните думи',
+    template: '%s · Personalities',
   },
-  description: '1v1 игра с тайни думи и свободен разговор. Задавай въпроси, отговаряй и познай думата навреме.',
+  description: '1v1 игра с тайни личности и свободен разговор. Задавай въпроси, отговаряй и познай личността навреме.',
 };
 
 export const viewport: Viewport = {

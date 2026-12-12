@@ -11,7 +11,7 @@ import { registerSockets } from './sockets/register.js';
 const app = express();
 app.use(cors({ origin: config.clientOrigin, credentials: true }));
 app.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'mindtag-game-server' });
+  res.json({ ok: true, service: 'personalities-game-server' });
 });
 
 const httpServer = createServer(app);

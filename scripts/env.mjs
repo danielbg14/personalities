@@ -12,14 +12,14 @@ const PLACEHOLDER_SECRETS = new Set([
   'dev-only-auth-secret-change-me',
 ]);
 
-const SECRET_KEYS = ['WORD_ENCRYPTION_KEY', 'SESSION_SECRET'];
+const SECRET_KEYS = ['PERSONA_ENCRYPTION_KEY', 'SESSION_SECRET'];
 
 export const root = process.cwd();
 
 export const ENV_FILES = ['.env', 'packages/database/.env', 'apps/game-server/.env', 'apps/web/.env.local'];
 
 export const LOCAL_DATABASE_URL =
-  'postgresql://postgres:postgres@localhost:5432/mindtag?schema=public';
+  'postgresql://postgres:postgres@localhost:5433/personalities?schema=public';
 
 export function run(commandLine, env = process.env) {
   const result = spawnSync(commandLine, {
@@ -124,7 +124,7 @@ export function setEnvKey(rel, key, value) {
 }
 
 /**
- * Ensure WORD_ENCRYPTION_KEY + SESSION_SECRET exist and match across all env files.
+ * Ensure PERSONA_ENCRYPTION_KEY + SESSION_SECRET exist and match across all env files.
  * Generates cryptographically random values when missing or still placeholders.
  */
 export function ensureSecretsEverywhere() {
@@ -145,8 +145,8 @@ export function ensureSecretsEverywhere() {
       }
     }
     if (!good) {
-      // WORD_ENCRYPTION_KEY needs 32+ chars; 32 bytes → ~43 base64url chars
-      good = generateSecret(key === 'WORD_ENCRYPTION_KEY' ? 32 : 48);
+      // PERSONA_ENCRYPTION_KEY needs 32+ chars; 32 bytes → ~43 base64url chars
+      good = generateSecret(key === 'PERSONA_ENCRYPTION_KEY' ? 32 : 48);
       generated.push(key);
     }
     resolved[key] = good;

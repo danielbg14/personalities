@@ -1,5 +1,5 @@
-import type { Prisma } from '@mindtag/database';
-import { roomCodeSchema } from '@mindtag/shared';
+import type { Prisma } from '@personalities/database';
+import { roomCodeSchema } from '@personalities/shared';
 import { ApiError } from './api';
 import { prisma } from './prisma';
 
@@ -42,13 +42,13 @@ export function serializeRoom(room: RoomWithGame, viewerId?: string | null) {
     code: room.code,
     status: room.status,
     hostId: room.hostId,
-    wordMode: room.wordMode,
+    personaMode: room.personaMode,
     playMode: room.playMode,
     categoryId: room.categoryId,
     game: game && {
       id: game.id,
       status: game.status,
-      wordMode: game.wordMode,
+      personaMode: game.personaMode,
       playMode: game.playMode,
       categoryId: game.categoryId,
       currentPlayerId: game.currentPlayerId,
@@ -67,19 +67,19 @@ export function serializeRoom(room: RoomWithGame, viewerId?: string | null) {
         nickname: p.nickname,
         isReady: p.isReady,
         isHost: p.isHost,
-        hasCustomWord: p.customWordForOpponent !== null,
-        customWordForOpponent: viewerId && p.userId === viewerId ? p.customWordForOpponent : null,
+        hasCustomPersona: p.customPersonaForOpponent !== null,
+        customPersonaForOpponent: viewerId && p.userId === viewerId ? p.customPersonaForOpponent : null,
       })) ?? [],
   };
 }
 
 export async function resolveWordSettings(
-  wordMode: 'RANDOM' | 'CATEGORY' | 'CUSTOM',
+  personaMode: 'RANDOM' | 'CATEGORY' | 'CUSTOM',
   categoryId: string | null | undefined,
-): Promise<{ wordMode: typeof wordMode; categoryId: string | null }> {
-  if (wordMode !== 'CATEGORY') return { wordMode, categoryId: null };
+): Promise<{ personaMode: typeof personaMode; categoryId: string | null }> {
+  if (personaMode !== 'CATEGORY') return { personaMode, categoryId: null };
   if (!categoryId) throw new ApiError('Изберете категория', 400);
   const category = await prisma.category.findUnique({ where: { id: categoryId }, select: { id: true } });
   if (!category) throw new ApiError('Категорията не е намерена', 404);
-  return { wordMode, categoryId: category.id };
+  return { personaMode, categoryId: category.id };
 }

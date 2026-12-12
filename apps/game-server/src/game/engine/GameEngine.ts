@@ -1,14 +1,14 @@
-import type { PrismaClient, TurnEndReason } from '@mindtag/database';
+import type { PrismaClient, TurnEndReason } from '@personalities/database';
 import {
   computeTurnEndsAt,
   decryptWord,
   isCorrectGuess,
   remainingTurnMs,
   shouldDrawAfterTurn,
-} from '@mindtag/game-logic';
-import { GAME_CONFIG } from '@mindtag/shared';
+} from '@personalities/game-logic';
+import { GAME_CONFIG } from '@personalities/shared';
 import { config } from '../../config.js';
-import { assignWords } from '../words/assign.js';
+import { assignPersonas } from '../personas/assign.js';
 import type { EngineActionResult, PlayerView } from './types.js';
 import { buildPlayerView, loadGameBundle } from './view.js';
 
@@ -106,7 +106,7 @@ export class GameEngine {
       return { ok: false, error: 'И двамата играчи трябва да са готови' };
     }
 
-    await assignWords(this.prisma, gameId);
+    await assignPersonas(this.prisma, gameId);
 
     const starter = game.players[Math.floor(Math.random() * game.players.length)]!;
     const startedAt = new Date();
@@ -265,11 +265,11 @@ export class GameEngine {
     const { game, error } = await this.assertActiveTurn(gameId, player.id, true);
     if (error) return { ok: false, error };
 
-    const myWord = await this.prisma.gameWord.findUnique({
+    const myWord = await this.prisma.gamePersona.findUnique({
       where: { gameId_playerId: { gameId, playerId: player.id } },
     });
-    if (!myWord) return { ok: false, error: 'Липсва тайна дума' };
-    const secret = decryptWord(myWord.encryptedWord, config.wordEncryptionKey);
+    if (!myWord) return { ok: false, error: 'Липсва тайна личност' };
+    const secret = decryptWord(myWord.encryptedName, config.personaEncryptionKey);
     const correct = isCorrectGuess(secret, content);
 
     const turn = await this.currentTurnRow(gameId, game.currentTurn);
@@ -319,7 +319,7 @@ export class GameEngine {
           where: { id: gameId },
           include: {
             players: { orderBy: { seat: 'asc' } },
-            words: true,
+            personas: true,
           },
         });
         if (game.status !== 'PLAYER_TURN' || game.currentTurn !== turnNumber || game.currentPlayerId !== guesserPlayerId) {
@@ -329,7 +329,7 @@ export class GameEngine {
         const guesser = game.players.find((p) => p.id === guesserPlayerId);
         if (!guesser) return { kind: 'reject' as const, error: 'Не си в тази игра' };
 
-        await tx.gameWord.update({
+        await tx.gamePersona.update({
           where: { gameId_playerId: { gameId, playerId: guesserPlayerId } },
           data: { solvedAtTurn: turnNumber },
         });
@@ -348,9 +348,9 @@ export class GameEngine {
           return { kind: 'finish' as const, winnerId: guesserPlayerId };
         }
 
-        const opponentWord = game.words.find((w) => w.playerId === opponent.id);
+        const opponentPersonaName = game.personas.find((w) => w.playerId === opponent.id);
         // Opponent has not guessed yet → hand them the asking role.
-        if (opponentWord?.solvedAtTurn == null) {
+        if (opponentPersonaName?.solvedAtTurn == null) {
           if (shouldDrawAfterTurn(turnNumber, game.maxTurns)) {
             return { kind: 'finish' as const, winnerId: guesserPlayerId };
           }
@@ -396,9 +396,9 @@ export class GameEngine {
         return {
           kind: 'compare' as const,
           firstId: opponent.id,
-          firstTurns: opponentWord.solvedAtTurn,
+          firstTurns: opponentPersonaName.solvedAtTurn,
           secondId: guesserPlayerId,
-          secondTurns: turnNumber - opponentWord.solvedAtTurn,
+          secondTurns: turnNumber - opponentPersonaName.solvedAtTurn,
         };
       });
 
@@ -525,7 +525,7 @@ export class GameEngine {
 
       if (step.kind === 'end') {
         if (step.playMode === 'FIXED_ASKER') {
-          const words = await this.prisma.gameWord.findMany({ where: { gameId } });
+          const words = await this.prisma.gamePersona.findMany({ where: { gameId } });
           const scored = words.filter((w) => w.solvedAtTurn != null);
           if (scored.length === 1) {
             await this.finishGame(gameId, scored[0]!.playerId, 'GAME_ENDED');

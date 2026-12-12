@@ -38,8 +38,8 @@ export const loginSchema = z.object({
   password: z.string({ required_error: 'Паролата е задължителна' }).min(1, 'Паролата е задължителна'),
 });
 
-export const wordModeSchema = z.enum(['RANDOM', 'CATEGORY', 'CUSTOM'], {
-  errorMap: () => ({ message: 'Невалиден режим на думи' }),
+export const personaModeSchema = z.enum(['RANDOM', 'CATEGORY', 'CUSTOM'], {
+  errorMap: () => ({ message: 'Невалиден режим на личности' }),
 });
 
 export const playModeSchema = z.enum(['ALTERNATING', 'FIXED_ASKER'], {
@@ -47,17 +47,17 @@ export const playModeSchema = z.enum(['ALTERNATING', 'FIXED_ASKER'], {
 });
 
 export const roomSettingsSchema = z.object({
-  wordMode: wordModeSchema.default('RANDOM'),
+  personaMode: personaModeSchema.default('RANDOM'),
   playMode: playModeSchema.default('ALTERNATING'),
   categoryId: z.string().min(1).nullish(),
 });
 
 export const readySchema = z.object({
   ready: z.boolean({ required_error: 'Липсва състояние на готовност' }),
-  customWordForOpponent: z
+  customPersonaForOpponent: z
     .string()
     .trim()
-    .min(1, 'Думата не може да е празна')
-    .max(40, 'Думата трябва да е най-много 40 символа')
+    .min(1, 'Името не може да е празно')
+    .max(60, 'Името трябва да е най-много 60 символа')
     .optional(),
 });

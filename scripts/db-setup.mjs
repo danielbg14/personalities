@@ -19,7 +19,7 @@ import {
  *
  *   node scripts/db-setup.mjs --local
  *   node scripts/db-setup.mjs --local --docker
- *   node scripts/db-setup.mjs --local "postgresql://user:pass@localhost:5432/mindtag"
+ *   node scripts/db-setup.mjs --local "postgresql://user:pass@localhost:5432/personalities"
  *   node scripts/db-setup.mjs --remote "postgresql://..."
  */
 
@@ -84,7 +84,7 @@ if (local) {
         console.error('');
         console.error(`✗ No Postgres on ${host}:${port} and Docker is not available.`);
         console.error('  Options:');
-        console.error('  1) Install Postgres locally, create database mindtag');
+        console.error('  1) Install Postgres locally, create database personalities');
         console.error('     then: pnpm db:setup:local');
         console.error('  2) Install Docker Desktop and re-run (starts a container)');
         console.error('  3) Use remote: pnpm bootstrap:remote');

@@ -1,4 +1,4 @@
-import type { GameStatus, MessageType, PlayMode, TurnPhase, WordSource } from '@mindtag/shared';
+import type { GameStatus, MessageType, PlayMode, TurnPhase, PersonaSource } from '@personalities/shared';
 
 
 /** Client-side shapes of the JSON returned by the /api routes (dates arrive as ISO strings). */
@@ -18,8 +18,8 @@ export interface RoomPlayerDto {
   nickname: string;
   isReady: boolean;
   isHost: boolean;
-  hasCustomWord: boolean;
-  customWordForOpponent: string | null;
+  hasCustomPersona: boolean;
+  customPersonaForOpponent: string | null;
 }
 
 export interface RoomDto {
@@ -27,13 +27,13 @@ export interface RoomDto {
   code: string;
   status: 'OPEN' | 'FULL' | 'IN_GAME' | 'CLOSED';
   hostId: string | null;
-  wordMode: WordSource;
+  personaMode: PersonaSource;
   playMode: PlayMode;
   categoryId: string | null;
   game: {
     id: string;
     status: GameStatus;
-    wordMode: WordSource;
+    personaMode: PersonaSource;
     playMode: PlayMode;
     categoryId: string | null;
     currentPlayerId: string | null;
@@ -51,7 +51,7 @@ export interface CategoryDto {
   id: string;
   slug: string;
   name: string;
-  wordCount: number;
+  personaCount: number;
 }
 
 export interface GameMessageDto {
@@ -87,9 +87,12 @@ export interface GameViewDto {
   };
   me: GamePlayerRefDto;
   opponent: GamePlayerRefDto | null;
-  opponentWord: string | null;
-  /** Letter count of the viewer's secret word (no letters). */
-  ownWordLength: number | null;
+  opponentPersonaName: string | null;
+  opponentPersonaImageUrl: string | null;
+  ownPersonaName: string | null;
+  ownPersonaImageUrl: string | null;
+  /** Letter count of the viewer's secret persona (no letters). */
+  ownPersonaNameLength: number | null;
   isMyTurn: boolean;
   /** ask = your question; wait = waiting for reply; answer = reply now */
   phase: TurnPhase;
@@ -103,7 +106,7 @@ export interface GameHistoryDto {
   winnerId: string | null;
   endedAt: string | null;
   players: GamePlayerRefDto[];
-  words: { playerId: string; nickname: string; word: string | null; solvedAtTurn: number | null }[];
+  personas: { playerId: string; nickname: string; name: string | null; imageUrl: string | null; solvedAtTurn: number | null }[];
   messages: GameMessageDto[];
 }
 

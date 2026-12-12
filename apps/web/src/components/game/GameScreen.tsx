@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { GameMessagePayload, GuessResultPayload, TurnPhase, TurnStartedPayload } from '@mindtag/shared';
+import type { GameMessagePayload, GuessResultPayload, TurnPhase, TurnStartedPayload } from '@personalities/shared';
 import { Badge } from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';

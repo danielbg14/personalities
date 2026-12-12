@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import type { TurnPhase } from '@mindtag/shared';
+import type { TurnPhase } from '@personalities/shared';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import type { SocketStatus } from '@/hooks/useGameSocket';
 import type { GameMessageDto, GameViewDto } from '@/lib/dto';
 import { Conversation } from './Conversation';
 import { Timer } from './Timer';
+import { PortraitCard } from './PortraitCard';
 import { TurnBanner } from './TurnBanner';
 
 export interface GuessFeedback {
@@ -35,35 +36,7 @@ export interface GameBoardProps {
 
 const MAX_LEN = 500;
 
-/** Underscore slots for the secret word the viewer must guess. */
-function WordSlots({ length }: { length?: number | null }) {
-  const count = Math.max(0, length ?? 0);
-
-  if (count === 0) {
-    return (
-      <p className="font-mono text-2xl tracking-[0.35em] text-ink-soft/50 sm:text-3xl" aria-hidden>
-        _ _ _ _ _
-      </p>
-    );
-  }
-
-  return (
-    <p
-      className="flex flex-wrap justify-end gap-x-2 gap-y-1 font-display text-3xl font-extrabold leading-none text-ink-soft/80 sm:text-4xl"
-      aria-label={`${count} букви`}
-    >
-      {Array.from({ length: count }, (_, i) => (
-        <span
-          key={i}
-          className="inline-grid min-w-[0.85em] place-items-center border-b-2 border-ink-soft/40 pb-0.5"
-        >
-          _
-        </span>
-      ))}
-    </p>
-  );
-}
-
+/** Underscore slots for the secret persona the viewer must guess. */
 function PlayerChip({ name, you, active }: { name: string; you?: boolean; active: boolean }) {
   return (
     <div
@@ -255,23 +228,19 @@ export function GameBoard({
       </section>
 
       <section
-        aria-label="Думата на опонента"
-        className="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-line py-3"
+        aria-label="Личности"
+        className="flex shrink-0 flex-col gap-3 border-y border-line py-3 sm:flex-row sm:items-center sm:justify-between"
       >
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-            Думата на {opponentName ?? 'опонента'}
-          </p>
-          <p className="font-display text-3xl font-extrabold leading-tight text-amber sm:text-4xl">
-            {view.opponentWord ?? '• • • • •'}
-          </p>
-        </div>
-        <div className="text-sm text-muted sm:text-right">
-          <p>Твоята дума е скрита.</p>
-          <div className="mt-1 flex justify-end">
-            <WordSlots length={view.ownWordLength} />
-          </div>
-        </div>
+        <PortraitCard
+          label={`Личността на ${opponentName ?? 'опонента'}`}
+          name={view.opponentPersonaName}
+          imageUrl={view.opponentPersonaImageUrl}
+        />
+        <PortraitCard
+          label="Твоята личност"
+          hidden
+          nameLength={view.ownPersonaNameLength}
+        />
       </section>
 
       <section
@@ -341,7 +310,7 @@ export function GameBoard({
             />
             <ComposerRow
               label="Отгатване"
-              placeholder="Или познай думата…"
+              placeholder="Или познай личността…"
               actionLabel="Познай"
               variant="amber"
               value={guess}

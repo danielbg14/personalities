@@ -1,4 +1,4 @@
-# MindTag – Socket.IO Events
+# Personalities – Socket.IO Events
 
 All gameplay events are authoritative on the game-server. Clients never trust local timer or local win checks.
 
@@ -15,7 +15,7 @@ All gameplay events are authoritative on the game-server. Clients never trust lo
 | `game:reconnect` | Restore connection to an in-progress game |
 | `game:request_state` | Fetch authoritative game state snapshot |
 
-Auth: short-lived socket JWT (`purpose: "socket"`, ~2m) from `GET /api/auth/socket-token` via `handshake.auth.token`. The httpOnly session cookie is never returned to JS. Cookie-based auth is still accepted when the browser sends `mindtag_session` to the game-server.
+Auth: short-lived socket JWT (`purpose: "socket"`, ~2m) from `GET /api/auth/socket-token` via `handshake.auth.token`. The httpOnly session cookie is never returned to JS. Cookie-based auth is still accepted when the browser sends `personalities_session` to the game-server.
 
 ## Server → Client
 

@@ -15,15 +15,15 @@ export const POST = handle(
     if (room.hostId !== user.id) throw new ApiError('Само домакинът може да променя настройките', 403);
     if (game.status !== 'WAITING') throw new ApiError('Настройките не могат да се променят сега', 409);
 
-    const { wordMode, categoryId } = await resolveWordSettings(body.wordMode, body.categoryId);
+    const { personaMode, categoryId } = await resolveWordSettings(body.personaMode, body.categoryId);
     const playMode = body.playMode;
 
     await prisma.$transaction([
-      prisma.gameRoom.update({ where: { id: room.id }, data: { wordMode, playMode, categoryId } }),
-      prisma.game.update({ where: { id: game.id }, data: { wordMode, playMode, categoryId } }),
+      prisma.gameRoom.update({ where: { id: room.id }, data: { personaMode, playMode, categoryId } }),
+      prisma.game.update({ where: { id: game.id }, data: { personaMode, playMode, categoryId } }),
       prisma.gamePlayer.updateMany({
         where: { gameId: game.id },
-        data: { isReady: false, customWordForOpponent: null },
+        data: { isReady: false, customPersonaForOpponent: null },
       }),
     ]);
 

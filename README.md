@@ -1,6 +1,6 @@
-# MindTag
+# Personalities
 
-1v1 multiplayer word game with free-form conversation. Question → answer with role swap, server-authoritative turns, 60s timer.
+1v1 multiplayer personality guessing game with free-form conversation. Question → answer with role swap, server-authoritative turns, 60s timer.
 
 **Status:** MVP 1.1 — local play ready (not production-deployed)  
 **UI language:** Bulgarian
@@ -11,7 +11,7 @@ See [`docs/`](./docs/) — especially [`GAME_RULES.md`](./docs/GAME_RULES.md) an
 
 ## Core loop
 
-1. Both ready → host starts → secret words dealt (you see the opponent’s word).
+1. Both ready → host starts → secret personas dealt (you see the opponent’s word).
 2. Asker sends **one** question and waits.
 3. Opponent answers → **roles swap** (they become the asker).
 4. Repeat until a correct guess or max turns (draw).
@@ -46,11 +46,11 @@ pnpm bootstrap:local
 
 How it works:
 
-1. If Postgres is already on `localhost:5432` → uses it (no Docker).
+1. If Postgres is already on `localhost:5433` → uses it (no Docker).
 2. If not → starts a Docker container (when Docker is installed).
 3. Custom local URL:
    ```bash
-   pnpm bootstrap:local "postgresql://user:pass@localhost:5432/mindtag"
+   pnpm bootstrap:local "postgresql://user:pass@localhost:5433/personalities"
    ```
 4. Force Docker: `pnpm db:setup:local:docker`
 
@@ -72,7 +72,7 @@ pnpm bootstrap:remote "postgresql://USER:PASS@HOST/db?sslmode=require"
 pnpm bootstrap
 ```
 
-Asks `1) Local` or `2) Remote`, then: install → env (auto-generates `WORD_ENCRYPTION_KEY` + `SESSION_SECRET`) → DB → seed → build.
+Asks `1) Local` or `2) Remote`, then: install → env (auto-generates `PERSONA_ENCRYPTION_KEY` + `SESSION_SECRET`) → DB → seed → build.
 
 > **Do not** use `pnpm setup` — that is a built-in pnpm command.
 
@@ -86,10 +86,10 @@ pnpm dev
 
 Turbo builds workspace packages (`shared`, `game-logic`, `database`) first, then starts web + game-server.
 
-- Web: http://localhost:3000  
-- Game server: http://localhost:4001/health  
+- Web: http://localhost:3002  
+- Game server: http://localhost:4002/health  
 
-For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3000` and `:4001`, set `NEXT_PUBLIC_GAME_SERVER_URL` / `CLIENT_ORIGIN` to the public URLs, and keep `allowedDevOrigins` for `*.trycloudflare.com`.
+For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3002` and `:4002`, set `NEXT_PUBLIC_GAME_SERVER_URL` / `CLIENT_ORIGIN` to the public URLs, and keep `allowedDevOrigins` for `*.trycloudflare.com`.
 
 ## Two-browser checklist
 
@@ -97,7 +97,7 @@ For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3000` and 
 2. In each: **Start game** (guest) or register / sign in.
 3. Window A: **Create room** → copy the code.
 4. Window B: **Join** with the code.
-5. Both mark **Ready** (for “Own word”: enter a word for the opponent).
+5. Both mark **Ready** (for “Own personality”: enter a word for the opponent).
 6. Host presses **Start**.
 7. Play: one question → answer → role swap; guess on your ask phase; 60s timer.
 8. Correct guess → results + unlocked history.
@@ -125,8 +125,8 @@ For remote testing (e.g. Cloudflare quick tunnels), expose **both** `:3000` and 
 - Duplicate client event id  
 - Skip / timer expiry advances turn  
 - Max turns → draw  
-- Own word hidden during play; unlocked after end  
-- Crypto round-trip for words  
+- Own personality hidden during play; unlocked after end  
+- Crypto round-trip for persona names  
 
 ## Out of scope (later)
 

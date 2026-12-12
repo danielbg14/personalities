@@ -1,4 +1,4 @@
-import { GAME_CONFIG } from '@mindtag/shared';
+import { GAME_CONFIG } from '@personalities/shared';
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 

@@ -7,7 +7,7 @@ import {
   type GameMessagePayload,
   type GuessResultPayload,
   type TurnStartedPayload,
-} from '@mindtag/shared';
+} from '@personalities/shared';
 
 export type SocketStatus = 'idle' | 'connecting' | 'connected' | 'disconnected' | 'error';
 
@@ -55,7 +55,7 @@ async function fetchSocketToken(): Promise<string | null> {
 }
 
 export function useGameSocket({ gameId, url, autoConnect = true, handlers }: UseGameSocketOptions) {
-  const serverUrl = url ?? process.env.NEXT_PUBLIC_GAME_SERVER_URL ?? 'http://localhost:4001';
+  const serverUrl = url ?? process.env.NEXT_PUBLIC_GAME_SERVER_URL ?? 'http://localhost:4002';
   const [status, setStatus] = useState<SocketStatus>('idle');
   const socketRef = useRef<Socket | null>(null);
   const handlersRef = useRef<GameSocketHandlers | undefined>(handlers);

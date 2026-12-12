@@ -20,13 +20,13 @@ importers:
 
   apps/game-server:
     dependencies:
-      '@mindtag/database':
+      '@personalities/database':
         specifier: workspace:*
         version: link:../../packages/database
-      '@mindtag/game-logic':
+      '@personalities/game-logic':
         specifier: workspace:*
         version: link:../../packages/game-logic
-      '@mindtag/shared':
+      '@personalities/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       cors:
@@ -69,13 +69,13 @@ importers:
 
   apps/web:
     dependencies:
-      '@mindtag/database':
+      '@personalities/database':
         specifier: workspace:*
         version: link:../../packages/database
-      '@mindtag/game-logic':
+      '@personalities/game-logic':
         specifier: workspace:*
         version: link:../../packages/game-logic
-      '@mindtag/shared':
+      '@personalities/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       bcryptjs:
@@ -149,7 +149,7 @@ importers:
 
   packages/game-logic:
     dependencies:
-      '@mindtag/shared':
+      '@personalities/shared':
         specifier: workspace:*
         version: link:../shared
     devDependencies:

@@ -1,9 +1,9 @@
-# MindTag – Architecture (MVP 1.0)
+# Personalities – Architecture (MVP 1.0)
 
 ## Monorepo layout
 
 ```
-mindtag/
+personalities/
 ├── apps/
 │   ├── web/                 # Next.js (App Router) – UI + REST/auth API routes
 │   └── game-server/         # Node.js – Socket.IO + Game Engine
@@ -77,11 +77,11 @@ After a valid answer, the engine advances the turn (former answerer becomes aske
 
 ## Security notes
 
-- Opponent word visible; own word encrypted at rest (`GameWord.encryptedWord`), checked only by Game Engine.
+- Opponent word visible; own word encrypted at rest (`GamePersona.encryptedName`), checked only by Game Engine.
 - Guess validation only on server.
 - Reject third player joining a full room.
 - Reject questions/guesses off-turn; reject a second question in the same turn.
 - Idempotent handling of duplicate client event ids.
 - Reconnect via `game:reconnect` / `game:request_state`.
-- Production requires `SESSION_SECRET` and `WORD_ENCRYPTION_KEY` (no hardcoded fallbacks when `NODE_ENV=production`).
+- Production requires `SESSION_SECRET` and `PERSONA_ENCRYPTION_KEY` (no hardcoded fallbacks when `NODE_ENV=production`).
 - Dev tunnels: set `allowedDevOrigins` for `*.trycloudflare.com` and use `/api/auth/socket-token` (short-lived socket JWT, not the session cookie) for Socket.IO auth across origins.

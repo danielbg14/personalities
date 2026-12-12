@@ -2,7 +2,7 @@ import { ApiError, handle, ok } from '@/lib/api';
 import { isUniqueViolation, requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { loadRoom, requireGame, serializeRoom } from '@/lib/rooms';
-import { GAME_CONFIG } from '@mindtag/shared';
+import { GAME_CONFIG } from '@personalities/shared';
 
 export const POST = handle(
   async (_request: Request, { params }: { params: Promise<{ code: string }> }) => {

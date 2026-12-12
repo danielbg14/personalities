@@ -4,7 +4,7 @@ import { config } from '../config.js';
 /**
  * Accepts:
  * - short-lived socket tickets (`purpose: 'socket'`) from /api/auth/socket-token
- * - long-lived session JWTs from the mindtag_session cookie (same-origin / credentials)
+ * - long-lived session JWTs from the personalities_session cookie (same-origin / credentials)
  */
 export async function verifySessionToken(token: string): Promise<string | null> {
   try {

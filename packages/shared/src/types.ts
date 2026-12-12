@@ -11,7 +11,7 @@ export type MessageType = 'QUESTION' | 'ANSWER' | 'SYSTEM' | 'GUESS';
 
 export type TurnEndReason = 'END_TURN' | 'TIMER_EXPIRED' | 'CORRECT_GUESS' | 'GAME_ENDED';
 
-export type WordSource = 'RANDOM' | 'CATEGORY' | 'CUSTOM';
+export type PersonaSource = 'RANDOM' | 'CATEGORY' | 'CUSTOM';
 
 /** How turns are handed between players after each Q&A. */
 export type PlayMode = 'ALTERNATING' | 'FIXED_ASKER';

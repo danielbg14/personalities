@@ -6,14 +6,14 @@ export const GET = handle(async () => {
   await connection();
   const categories = await prisma.category.findMany({
     orderBy: { name: 'asc' },
-    include: { _count: { select: { words: true } } },
+    include: { _count: { select: { personalities: true } } },
   });
   return ok({
     categories: categories.map((c) => ({
       id: c.id,
       slug: c.slug,
       name: c.name,
-      wordCount: c._count.words,
+      personaCount: c._count.personalities,
     })),
   });
 });

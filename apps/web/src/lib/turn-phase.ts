@@ -1,4 +1,4 @@
-import type { TurnPhase } from '@mindtag/shared';
+import type { TurnPhase } from '@personalities/shared';
 import type { GameMessageDto } from './dto';
 
 /** Derive Q&A phase for the local player from authoritative game fields. */

@@ -1,22 +1,22 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: mindtag-postgres
+    container_name: personalities-postgres
     restart: unless-stopped
     ports:
-      - '5432:5432'
+      - '5433:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: mindtag
+      POSTGRES_DB: personalities
     volumes:
-      - mindtag_pg_data:/var/lib/postgresql/data
+      - personalities_pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d mindtag']
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d personalities']
       interval: 2s
       timeout: 5s
       retries: 30
       start_period: 5s
 
 volumes:
-  mindtag_pg_data:
+  personalities_pg_data:

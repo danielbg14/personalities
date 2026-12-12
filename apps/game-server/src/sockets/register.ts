@@ -1,6 +1,6 @@
 import type { Server, Socket } from 'socket.io';
-import { SOCKET_EVENTS } from '@mindtag/shared';
-import { freeTextSchema } from '@mindtag/shared';
+import { SOCKET_EVENTS } from '@personalities/shared';
+import { freeTextSchema } from '@personalities/shared';
 import type { GameEngine } from '../game/engine/GameEngine.js';
 import { prisma } from '../services/prisma.js';
 import { verifySessionToken } from '../services/session.js';
@@ -43,8 +43,8 @@ export function registerSockets(io: Server, engine: GameEngine) {
         (socket.handshake.headers.cookie
           ?.split(';')
           .map((c) => c.trim())
-          .find((c) => c.startsWith('mindtag_session='))
-          ?.slice('mindtag_session='.length) ?? undefined);
+          .find((c) => c.startsWith('personalities_session='))
+          ?.slice('personalities_session='.length) ?? undefined);
 
       if (!token) return next(new Error('Неоторизиран'));
       const userId = await verifySessionToken(decodeURIComponent(token));

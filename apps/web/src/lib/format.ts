@@ -41,15 +41,15 @@ export function winRate(wins: number, gamesPlayed: number): string {
 }
 
 export const WORD_MODE_LABELS = {
-  RANDOM: 'Случайна дума',
+  RANDOM: 'Случайна личност',
   CATEGORY: 'От категория',
-  CUSTOM: 'Своя дума',
+  CUSTOM: 'Своя личност',
 } as const;
 
 export const WORD_MODE_HINTS = {
-  RANDOM: 'Системата избира дума за всеки играч.',
-  CATEGORY: 'Думите идват от избрана категория.',
-  CUSTOM: 'Всеки въвежда дума, която опонентът трябва да отгатне.',
+  RANDOM: 'Системата избира личност за всеки играч.',
+  CATEGORY: 'Личностите идват от избрана категория.',
+  CUSTOM: 'Всеки въвежда личност (име), която опонентът трябва да отгатне.',
 } as const;
 
 export const PLAY_MODE_LABELS = {
@@ -59,7 +59,7 @@ export const PLAY_MODE_LABELS = {
 
 export const PLAY_MODE_HINTS = {
   ALTERNATING: 'Въпрос → отговор → смяна на ролите.',
-  FIXED_ASKER: 'Единият пита, докато познае; после другият пита за своята дума.',
+  FIXED_ASKER: 'Единият пита, докато познае; после другият пита за своята личност.',
 } as const;
 
 export const RESULT_LABELS = { WIN: 'Победа', LOSS: 'Загуба', DRAW: 'Равенство' } as const;

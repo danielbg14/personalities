@@ -10,8 +10,8 @@ import { Logo } from '@/components/ui/Logo';
 
 const RULES = [
   {
-    title: 'Всеки има тайна дума',
-    body: 'На теб се показва думата на опонента. Твоята остава скрита — само той я вижда.',
+    title: 'Всеки има тайна личност',
+    body: 'На теб се показват лицето и името на опонента. Твоите остават скрити — само той ги вижда.',
   },
   {
     title: 'Питаш с обикновен текст',
@@ -19,7 +19,7 @@ const RULES = [
   },
   {
     title: 'Целта е да познаеш себе си',
-    body: 'Познай своята дума преди опонента. Имате 60 секунди на ход и общо до 20 хода.',
+    body: 'Познай своята личност преди опонента. Имате 60 секунди на ход и общо до 20 хода.',
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export default function Home() {
       <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 pb-12 pt-2 sm:gap-10 sm:px-8 sm:pb-14 sm:pt-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-16">
         <div className="flex min-w-0 flex-col">
           <p className="rise-in brand-mark font-display text-[clamp(2.4rem,6.5vw,3.75rem)] font-extrabold">
-            MindTag
+            Personalities
           </p>
 
           <h1
@@ -59,8 +59,8 @@ export default function Home() {
             className="rise-in mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg"
             style={{ animationDelay: '0.14s' }}
           >
-            Това не е класическо „познай думата на другия“.{' '}
-            <span className="font-semibold text-teal">Ти виждаш неговата дума</span>, а той вижда твоята. С
+            Това не е класическо „познай личността на другия“.{' '}
+            <span className="font-semibold text-sage">Ти виждаш неговата личност</span>, а той вижда твоята. С
             въпроси и отговори трябва да разбереш <span className="font-semibold text-amber">своята</span>.
           </p>
 
@@ -116,7 +116,7 @@ export default function Home() {
           <div className="mt-12 max-w-3xl border-t border-line pt-8">
             <p className="text-sm font-semibold text-ink-soft">Накратко</p>
             <p className="mt-2 text-base leading-relaxed text-muted">
-              Създаваш стая → каниш приятел → получавате думи → питате се на смени → който познае своята дума
+              Създаваш стая → каниш приятел → получавате личности → питате се на смени → който познае своята личност
               пръв, печели. Можеш да започнеш веднага като гост, без регистрация.
             </p>
           </div>

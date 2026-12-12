@@ -1,7 +1,7 @@
 import { handle, ok } from '@/lib/api';
 import { requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { matchesPlayer } from '@/lib/words';
+import { matchesPlayer } from '@/lib/personas';
 
 /** Finished / drawn games the current user took part in, newest first. */
 export const GET = handle(async () => {

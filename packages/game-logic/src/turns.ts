@@ -1,4 +1,4 @@
-import { GAME_CONFIG } from '@mindtag/shared';
+import { GAME_CONFIG } from '@personalities/shared';
 
 export function computeTurnEndsAt(startedAt: Date, durationMs = GAME_CONFIG.turnDurationMs): Date {
   return new Date(startedAt.getTime() + durationMs);

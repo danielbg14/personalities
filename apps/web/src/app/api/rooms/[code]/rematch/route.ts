@@ -1,4 +1,4 @@
-import { GAME_CONFIG } from '@mindtag/shared';
+import { GAME_CONFIG } from '@personalities/shared';
 import { ApiError, handle, ok } from '@/lib/api';
 import { requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -49,7 +49,7 @@ export const POST = handle(
       await tx.game.create({
         data: {
           roomId: room.id,
-          wordMode: room.wordMode,
+          personaMode: room.personaMode,
           playMode: room.playMode,
           categoryId: room.categoryId,
           maxTurns: GAME_CONFIG.maxTurns,

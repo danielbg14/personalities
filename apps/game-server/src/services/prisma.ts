@@ -1,3 +1,3 @@
-import { prisma } from '@mindtag/database';
+import { prisma } from '@personalities/database';
 
 export { prisma };

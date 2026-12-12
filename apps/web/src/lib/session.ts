@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 
-export const SESSION_COOKIE_NAME = 'mindtag_session';
+export const SESSION_COOKIE_NAME = 'personalities_session';
 
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 

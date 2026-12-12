@@ -4,7 +4,7 @@ import net from 'node:net';
  * Poll TCP until Postgres accepts connections on DATABASE_URL host/port
  * (Docker --wait alone is often not enough on Windows port proxy).
  */
-const DEFAULT_URL = 'postgresql://postgres:postgres@localhost:5432/mindtag';
+const DEFAULT_URL = 'postgresql://postgres:postgres@localhost:5432/personalities';
 const url = new URL((process.env.DATABASE_URL ?? DEFAULT_URL).replace(/^postgresql:/, 'http:'));
 const host = url.hostname || 'localhost';
 const port = Number(url.port || 5432);

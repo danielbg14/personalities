@@ -1,4 +1,4 @@
-import type { PlayMode, TurnPhase } from '@mindtag/shared';
+import type { PlayMode, TurnPhase } from '@personalities/shared';
 
 interface Props {
   phase: TurnPhase;
@@ -46,7 +46,7 @@ export function TurnBanner({
           ? 'Отговори — опонентът продължава да пита'
           : 'Отговори — после е твой ред да питаш'
         : fixed
-          ? 'След позната дума ролите се разменят веднъж'
+          ? 'След позната личност ролите се разменят веднъж'
           : 'Изчакай отговора / въпроса, после се сменят ролите';
 
   const tone = phase === 'ask' ? 'text-teal' : phase === 'answer' ? 'text-amber' : 'text-ink-soft';

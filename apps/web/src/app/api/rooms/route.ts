@@ -1,5 +1,5 @@
-import { generateRoomCode } from '@mindtag/game-logic';
-import { GAME_CONFIG } from '@mindtag/shared';
+import { generateRoomCode } from '@personalities/game-logic';
+import { GAME_CONFIG } from '@personalities/shared';
 import { handle, ok, parseBody } from '@/lib/api';
 import { isUniqueViolation, requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -9,7 +9,7 @@ import { roomSettingsSchema } from '@/lib/validation';
 export const POST = handle(async (request: Request) => {
   const user = await requireUser();
   const body = await parseBody(request, roomSettingsSchema);
-  const { wordMode, categoryId } = await resolveWordSettings(body.wordMode, body.categoryId);
+  const { personaMode, categoryId } = await resolveWordSettings(body.personaMode, body.categoryId);
   const playMode = body.playMode;
 
   for (let attempt = 0; attempt < 8; attempt += 1) {
@@ -18,12 +18,12 @@ export const POST = handle(async (request: Request) => {
         data: {
           code: generateRoomCode(),
           hostId: user.id,
-          wordMode,
+          personaMode,
           playMode,
           categoryId,
           games: {
             create: {
-              wordMode,
+              personaMode,
               playMode,
               categoryId,
               maxTurns: GAME_CONFIG.maxTurns,

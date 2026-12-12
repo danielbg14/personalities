@@ -1,5 +1,5 @@
-import type { GameStatus, MessageType } from '@mindtag/database';
-import type { PlayMode, TurnPhase } from '@mindtag/shared';
+import type { GameStatus, MessageType } from '@personalities/database';
+import type { PlayMode, TurnPhase } from '@personalities/shared';
 
 export interface PublicMessage {
   id: string;
@@ -32,10 +32,12 @@ export interface PlayerView {
   turnEndsAt: string | null;
   winnerId: string | null;
   mePlayerId: string;
-  opponentWord: string | null;
-  ownWord: string | null;
-  /** Length of the viewer's secret word (never the letters) while the game is live. */
-  ownWordLength: number | null;
+  opponentPersonaName: string | null;
+  opponentPersonaImageUrl: string | null;
+  ownPersonaName: string | null;
+  ownPersonaImageUrl: string | null;
+  /** Length of the viewer's secret persona (never the letters) while the game is live. */
+  ownPersonaNameLength: number | null;
   /** ask = your turn to question; wait = waiting for reply; answer = reply to their question */
   phase: TurnPhase;
   players: PublicPlayer[];

@@ -1,5 +1,5 @@
-import { normalizeGuess } from '@mindtag/game-logic';
-import { GAME_CONFIG } from '@mindtag/shared';
+import { normalizeGuess } from '@personalities/game-logic';
+import { GAME_CONFIG } from '@personalities/shared';
 import { ApiError, handle, ok, parseBody } from '@/lib/api';
 import { requireUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -10,7 +10,7 @@ export const POST = handle(
   async (request: Request, { params }: { params: Promise<{ code: string }> }) => {
     const user = await requireUser();
     const { code } = await params;
-    const { ready, customWordForOpponent } = await parseBody(request, readySchema);
+    const { ready, customPersonaForOpponent } = await parseBody(request, readySchema);
 
     await prisma.$transaction(async (tx) => {
       const room = await loadRoom(code);
@@ -21,12 +21,12 @@ export const POST = handle(
         throw new ApiError('Играта вече е започнала', 409);
       }
 
-      const isCustom = game.wordMode === 'CUSTOM';
-      const word = isCustom ? (customWordForOpponent ?? me.customWordForOpponent) : null;
+      const isCustom = game.personaMode === 'CUSTOM';
+      const word = isCustom ? (customPersonaForOpponent ?? me.customPersonaForOpponent) : null;
 
       if (ready && isCustom) {
         if (!word || !normalizeGuess(word)) {
-          throw new ApiError('Въведете дума за опонента', 400);
+          throw new ApiError('Въведете личност за опонента', 400);
         }
       }
 
@@ -35,10 +35,10 @@ export const POST = handle(
         ready && game.players.length === GAME_CONFIG.maxPlayers && others.every((p) => p.isReady);
 
       if (allReady && isCustom) {
-        const opponentWord = others[0]?.customWordForOpponent;
-        if (!opponentWord) throw new ApiError('Опонентът не е въвел дума', 409);
-        if (normalizeGuess(opponentWord) === normalizeGuess(word ?? '')) {
-          throw new ApiError('Думите на двамата играчи трябва да са различни', 409);
+        const opponentPersonaName = others[0]?.customPersonaForOpponent;
+        if (!opponentPersonaName) throw new ApiError('Опонентът не е въвел личност', 409);
+        if (normalizeGuess(opponentPersonaName) === normalizeGuess(word ?? '')) {
+          throw new ApiError('Личностите на двамата играчи трябва да са различни', 409);
         }
       }
 
@@ -46,7 +46,7 @@ export const POST = handle(
         where: { id: me.id },
         data: {
           isReady: ready,
-          ...(isCustom && word ? { customWordForOpponent: word } : {}),
+          ...(isCustom && word ? { customPersonaForOpponent: word } : {}),
         },
       });
 

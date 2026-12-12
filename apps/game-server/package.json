@@ -1,5 +1,5 @@
 {
-  "name": "@mindtag/game-server",
+  "name": "@personalities/game-server",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,9 +12,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@mindtag/database": "workspace:*",
-    "@mindtag/game-logic": "workspace:*",
-    "@mindtag/shared": "workspace:*",
+    "@personalities/database": "workspace:*",
+    "@personalities/game-logic": "workspace:*",
+    "@personalities/shared": "workspace:*",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

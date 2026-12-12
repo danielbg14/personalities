@@ -1,24 +1,24 @@
 'use client';
 
-import type { WordSource } from '@mindtag/shared';
+import type { PersonaSource } from '@personalities/shared';
 import type { CategoryDto } from '@/lib/dto';
 import { WORD_MODE_HINTS, WORD_MODE_LABELS } from '@/lib/format';
 
-const MODES: WordSource[] = ['RANDOM', 'CATEGORY', 'CUSTOM'];
+const MODES: PersonaSource[] = ['RANDOM', 'CATEGORY', 'CUSTOM'];
 
 interface Props {
-  mode: WordSource;
-  onModeChange: (mode: WordSource) => void;
+  mode: PersonaSource;
+  onModeChange: (mode: PersonaSource) => void;
   categoryId: string | null;
   onCategoryChange: (id: string | null) => void;
   categories: CategoryDto[] | null;
   disabled?: boolean;
 }
 
-export function WordModePicker({ mode, onModeChange, categoryId, onCategoryChange, categories, disabled }: Props) {
+export function PersonaModePicker({ mode, onModeChange, categoryId, onCategoryChange, categories, disabled }: Props) {
   return (
     <div className="flex flex-col gap-3">
-      <div role="radiogroup" aria-label="Режим на думите" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-black/20 p-1">
+      <div role="radiogroup" aria-label="Режим на личностите" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-black/20 p-1">
         {MODES.map((m) => {
           const active = m === mode;
           return (
@@ -52,7 +52,7 @@ export function WordModePicker({ mode, onModeChange, categoryId, onCategoryChang
             <option value="">{categories ? 'Избери категория…' : 'Зареждане…'}</option>
             {categories?.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.name} ({c.wordCount})
+                {c.name} ({c.personaCount})
               </option>
             ))}
           </select>

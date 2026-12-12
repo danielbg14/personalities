@@ -1,6 +1,6 @@
 'use client';
 
-import { GAME_CONFIG } from '@mindtag/shared';
+import { GAME_CONFIG } from '@personalities/shared';
 import { useNow } from '@/hooks/useNow';
 import { formatTime } from '@/lib/format';
 

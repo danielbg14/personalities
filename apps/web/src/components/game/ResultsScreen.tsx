@@ -103,25 +103,25 @@ function Outcome({ view, history }: { view: GameViewDto; history: GameHistoryDto
   const won = !draw && matches(history.winnerId, me);
   const winner = history.players.find((p) => matches(history.winnerId, p));
   const fixedAsker = history.playMode === 'FIXED_ASKER';
-  const solvedCount = history.words.filter((w) => w.solvedAtTurn != null).length;
+  const solvedCount = history.personas.filter((w) => w.solvedAtTurn != null).length;
 
   const headline = draw ? 'Равенство' : won ? 'Победа!' : 'Загуба';
   const tone = draw ? 'text-amber' : won ? 'text-teal' : 'text-danger';
   const sub = draw
     ? fixedAsker && solvedCount >= 2
       ? 'И двамата познаха с еднакъв брой ходове.'
-      : 'Ходовете свършиха, а никой не позна думата.'
+      : 'Ходовете свършиха, а никой не позна личността.'
     : fixedAsker
       ? won
         ? solvedCount >= 2
           ? 'Позна с по-малко ходове. Браво!'
-          : 'Позна думата — опонентът не успя навреме.'
+          : 'Позна личността — опонентът не успя навреме.'
         : solvedCount >= 2
           ? `${winner?.nickname ?? 'Опонентът'} позна с по-малко ходове.`
-          : `${winner?.nickname ?? 'Опонентът'} позна думата.`
+          : `${winner?.nickname ?? 'Опонентът'} позна личността.`
       : won
-        ? 'Позна думата първи. Браво!'
-        : `${winner?.nickname ?? 'Опонентът'} позна думата първи.`;
+        ? 'Позна личността първи. Браво!'
+        : `${winner?.nickname ?? 'Опонентът'} позна личността първи.`;
 
   const isMine = (id: string) => id === me.playerId || (me.userId !== null && id === me.userId);
   const nameFor = (id: string) => history.players.find((p) => p.playerId === id || p.userId === id)?.nickname ?? 'Система';
@@ -148,13 +148,23 @@ function Outcome({ view, history }: { view: GameViewDto; history: GameHistoryDto
         <p className="text-xl text-ink-soft">{sub}</p>
       </header>
 
-      <section aria-label="Думите" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-        {history.words.map((w) => (
+      <section aria-label="Личностите" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        {history.personas.map((w) => (
           <div key={w.playerId} className="bg-bg-2/90 px-5 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-              {isMine(w.playerId) ? 'Твоята дума беше' : `Думата на ${w.nickname} беше`}
+              {isMine(w.playerId) ? 'Твоята личност беше' : `Личността на ${w.nickname} беше`}
             </p>
-            <p className="font-display text-3xl font-extrabold text-amber">{w.word ?? '—'}</p>
+            <div className="mt-2 flex items-center gap-3">
+              <div className="h-14 w-14 overflow-hidden rounded-xl border border-line bg-bg-3">
+                {w.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={w.imageUrl} alt={w.name ?? ''} className="h-full w-full object-cover" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-muted">·</div>
+                )}
+              </div>
+              <p className="font-display text-3xl font-extrabold text-copper">{w.name ?? '—'}</p>
+            </div>
           </div>
         ))}
       </section>

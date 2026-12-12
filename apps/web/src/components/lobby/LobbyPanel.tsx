@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import type { PlayMode, WordSource } from '@mindtag/shared';
+import type { PlayMode, PersonaSource } from '@personalities/shared';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -14,12 +14,12 @@ import { ApiRequestError, apiFetch, ensureUser, errorMessage, postJson } from '@
 import type { RoomDto, RoomPlayerDto } from '@/lib/dto';
 import { PLAY_MODE_LABELS, WORD_MODE_LABELS, formatRoomCode, initials } from '@/lib/format';
 import { PlayModePicker } from './PlayModePicker';
-import { WordModePicker } from './WordModePicker';
+import { PersonaModePicker } from './PersonaModePicker';
 
 const POLL_MS = 2000;
 
 interface SettingsDraft {
-  mode: WordSource;
+  mode: PersonaSource;
   playMode: PlayMode;
   categoryId: string | null;
 }
@@ -117,7 +117,7 @@ export function LobbyPanel({ code }: { code: string }) {
   const players = room ? [...room.players].sort((a, b) => a.seat - b.seat) : [];
   const me = user ? players.find((p) => p.userId === user.id) ?? null : null;
   const isHost = !!me?.isHost;
-  const isCustom = (settingsDraft?.mode ?? room?.wordMode) === 'CUSTOM';
+  const isCustom = (settingsDraft?.mode ?? room?.personaMode) === 'CUSTOM';
   const gameStatus = game?.status;
   const canJoin =
     !!room && !me && room.status !== 'CLOSED' && (gameStatus === 'WAITING' || gameStatus === 'READY') && players.length < 2;
@@ -125,7 +125,7 @@ export function LobbyPanel({ code }: { code: string }) {
   const finished = gameStatus === 'FINISHED' || gameStatus === 'DRAW';
   const closed = (room?.status === 'CLOSED' && !finished) || gameStatus === 'CANCELLED';
   const locked = gameStatus === 'READY';
-  const categories = useCategories(isHost && (settingsDraft?.mode ?? room?.wordMode) === 'CATEGORY');
+  const categories = useCategories(isHost && (settingsDraft?.mode ?? room?.personaMode) === 'CATEGORY');
 
   /* ---- navigate to the game once it starts ---- */
   const gameId = game?.id ?? '';
@@ -179,11 +179,11 @@ export function LobbyPanel({ code }: { code: string }) {
 
   async function toggleReady() {
     if (!me) return;
-    const word = (wordDraft ?? me.customWordForOpponent ?? '').trim();
+    const word = (wordDraft ?? me.customPersonaForOpponent ?? '').trim();
     await run('ready', async () => {
       const data = await postJson<{ room: RoomDto }>(`/api/rooms/${code}/ready`, {
         ready: !me.isReady,
-        ...(isCustom && word ? { customWordForOpponent: word } : {}),
+        ...(isCustom && word ? { customPersonaForOpponent: word } : {}),
       });
       setRoom(data.room);
     });
@@ -197,7 +197,7 @@ export function LobbyPanel({ code }: { code: string }) {
     setSettingsDraft(next);
     const ok = await run('settings', async () => {
       const data = await postJson<{ room: RoomDto }>(`/api/rooms/${code}/settings`, {
-        wordMode: next.mode,
+        personaMode: next.mode,
         playMode: next.playMode,
         categoryId: next.mode === 'CATEGORY' ? next.categoryId : null,
       });
@@ -266,10 +266,10 @@ export function LobbyPanel({ code }: { code: string }) {
     );
   }
 
-  const displayMode = settingsDraft?.mode ?? room.wordMode;
+  const displayMode = settingsDraft?.mode ?? room.personaMode;
   const displayPlayMode = settingsDraft?.playMode ?? room.playMode;
   const displayCategory = settingsDraft ? settingsDraft.categoryId : room.categoryId;
-  const wordValue = wordDraft ?? me?.customWordForOpponent ?? '';
+  const wordValue = wordDraft ?? me?.customPersonaForOpponent ?? '';
   const bothPresent = players.length === 2;
   const readyBlocked = isCustom && !wordValue.trim();
 
@@ -374,7 +374,7 @@ export function LobbyPanel({ code }: { code: string }) {
           <div className="flex flex-col gap-3">
             <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft">Режим на думите</h2>
             {isHost ? (
-              <WordModePicker
+              <PersonaModePicker
                 mode={displayMode}
                 onModeChange={(mode) => applySettings(draftBase({ mode }))}
                 categoryId={displayCategory}
@@ -411,8 +411,8 @@ export function LobbyPanel({ code }: { code: string }) {
 
           {isCustom && (
             <Input
-              label="Дума за опонента"
-              placeholder="напр. Телескоп"
+              label="Личност за опонента"
+              placeholder="напр. Алберт Айнщайн"
               maxLength={40}
               value={wordValue}
               disabled={me.isReady}

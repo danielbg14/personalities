@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import type { PlayMode, WordSource } from '@mindtag/shared';
+import type { PlayMode, PersonaSource } from '@personalities/shared';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useCategories } from '@/hooks/useCategories';
@@ -11,14 +11,14 @@ import { ensureUser, errorMessage, postJson } from '@/lib/client-api';
 import type { RoomDto } from '@/lib/dto';
 import { normalizeRoomCode } from '@/lib/format';
 import { PlayModePicker } from './PlayModePicker';
-import { WordModePicker } from './WordModePicker';
+import { PersonaModePicker } from './PersonaModePicker';
 
 export function PlayPanel() {
   const router = useRouter();
   const { user, loading: userLoading } = useCurrentUser();
 
   const [nickname, setNickname] = useState('');
-  const [mode, setMode] = useState<WordSource>('RANDOM');
+  const [mode, setMode] = useState<PersonaSource>('RANDOM');
   const [playMode, setPlayMode] = useState<PlayMode>('ALTERNATING');
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const categories = useCategories(mode === 'CATEGORY');
@@ -39,7 +39,7 @@ export function PlayPanel() {
     try {
       await ensureUser(nickname);
       const { room } = await postJson<{ room: RoomDto }>('/api/rooms', {
-        wordMode: mode,
+        personaMode: mode,
         playMode,
         categoryId: mode === 'CATEGORY' ? categoryId : null,
       });
@@ -103,7 +103,7 @@ export function PlayPanel() {
             <span className="grid size-6 place-items-center rounded-full border border-teal/40 text-xs">1</span>
             Нова стая
           </h2>
-          <WordModePicker
+          <PersonaModePicker
             mode={mode}
             onModeChange={setMode}
             categoryId={categoryId}
